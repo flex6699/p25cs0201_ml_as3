@@ -4,7 +4,7 @@ Aniruddha Bohra, roll number `p25cs0201`. **Split seed = 250201**: the digits of
 
 All code here is plain PyTorch and scikit-learn written for this assignment. It uses no pretrained weights, no external data and no architecture search. The official test set is evaluated only after every choice has been fixed on the 5,000-image validation split.
 
-The report is in `report/main.pdf`. Its source is `report/main.tex`, and `report/build.sh` rebuilds it.
+
 
 ## Environment
 
