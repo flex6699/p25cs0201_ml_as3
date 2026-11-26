@@ -1,0 +1,7 @@
+model,train_and_test_input,params,val_acc,test_acc,mean_confidence,ece
+CNN,block8 shuffle,1148874,0.883,0.8735,0.8908,0.0182
+MLP,block8 shuffle,1149901,0.6374,0.6392,0.6269,0.0146
+CNN,block4 shuffle,1148874,0.8292,0.8208,0.8389,0.0202
+MLP,block4 shuffle,1149901,0.6394,0.6398,0.6253,0.0146
+CNN,clean,1148874,,0.9249,,
+MLP,clean,1149901,,0.638,,

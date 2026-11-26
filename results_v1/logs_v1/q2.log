@@ -1,0 +1,309 @@
+[device] cuda (NVIDIA RTX A6000)
+[data] train=45000 val=5000 test=10000  mean=(0.4913, 0.4822, 0.4467) std=(0.247, 0.2435, 0.2617)
+
+==============================================================================
+Q2(a,b)  matched CNN vs MLP, clean and permuted pixels
+==============================================================================
+  matched pair: MLP 1.15M vs CNN 1.15M (ratio 0.9991)
+[ckpt] loaded results/shared/mlp_matched_clean.pt
+  MLP / clean      val=0.6366 test=0.6380
+[wait] cnn_matched_clean is still being trained by q1 -- waiting for it
+[wait] cnn_matched_clean ready, continuing
+[ckpt] loaded results/shared/cnn_matched_clean.pt
+  CNN / clean      val=0.9374 test=0.9249
+[ckpt] loaded results/shared/mlp_matched_perm.pt
+  MLP / permuted   val=0.6372 test=0.6359
+[wait] cnn_matched_perm is still being trained by q1 -- waiting for it
+[wait] cnn_matched_perm ready, continuing
+[ckpt] loaded results/shared/cnn_matched_perm.pt
+  CNN / permuted   val=0.6684 test=0.6654
+[saved] results/q2/ab_model_table.csv
+[plot] results/q2/ab_curves.png
+[saved] results/q2/ab_results.json
+  clean gap   CNN-MLP = +0.2869
+  permuted gap CNN-MLP = +0.0295
+
+==============================================================================
+Q2(c)  local statistics or global layout?
+==============================================================================
+[saved] results/q2/c_testtime_table.csv
+  CNN  clean                              acc=0.9249 conf=0.956 ece=0.031
+  CNN  block16                            acc=0.6310 conf=0.801 ece=0.170
+  CNN  block8                             acc=0.3421 conf=0.717 ece=0.375
+  CNN  block4                             acc=0.1910 conf=0.842 ece=0.651
+  CNN  block2                             acc=0.1152 conf=0.868 ece=0.752
+  CNN  block1 (= full pixel permutation)  acc=0.1172 conf=0.481 ece=0.363
+  CNN  occlude12                          acc=0.5219 conf=0.784 ece=0.262
+  CNN  shift4                             acc=0.9016 conf=0.935 ece=0.034
+  CNN  grayscale                          acc=0.8536 conf=0.916 ece=0.063
+  CNN  channel permutation                acc=0.7483 conf=0.864 ece=0.116
+  [lr] cached cnn_family: 0.1
+  [cnn_matched_block8] ep   1/60  loss 1.568  tr 0.4235  val 0.4618  (12.3s)
+  [cnn_matched_block8] ep   2/60  loss 1.263  tr 0.5408  val 0.5172  (11.0s)
+  [cnn_matched_block8] ep   3/60  loss 1.098  tr 0.6049  val 0.5722  (11.5s)
+  [cnn_matched_block8] ep   4/60  loss 1.010  tr 0.6370  val 0.6042  (10.8s)
+  [cnn_matched_block8] ep   5/60  loss 0.959  tr 0.6566  val 0.6248  (11.1s)
+  [cnn_matched_block8] ep   6/60  loss 0.910  tr 0.6737  val 0.6668  (11.2s)
+  [cnn_matched_block8] ep   7/60  loss 0.874  tr 0.6898  val 0.6488  (11.5s)
+  [cnn_matched_block8] ep   8/60  loss 0.845  tr 0.7017  val 0.5402  (11.1s)
+  [cnn_matched_block8] ep   9/60  loss 0.820  tr 0.7107  val 0.6702  (11.0s)
+  [cnn_matched_block8] ep  10/60  loss 0.797  tr 0.7187  val 0.6552  (11.4s)
+  [cnn_matched_block8] ep  11/60  loss 0.781  tr 0.7248  val 0.6492  (11.3s)
+  [cnn_matched_block8] ep  12/60  loss 0.762  tr 0.7291  val 0.6718  (11.3s)
+  [cnn_matched_block8] ep  13/60  loss 0.752  tr 0.7352  val 0.6768  (11.3s)
+  [cnn_matched_block8] ep  14/60  loss 0.737  tr 0.7406  val 0.7002  (11.4s)
+  [cnn_matched_block8] ep  15/60  loss 0.728  tr 0.7425  val 0.6714  (11.0s)
+  [cnn_matched_block8] ep  16/60  loss 0.719  tr 0.7476  val 0.6362  (11.4s)
+  [cnn_matched_block8] ep  17/60  loss 0.708  tr 0.7523  val 0.7492  (11.0s)
+  [cnn_matched_block8] ep  18/60  loss 0.704  tr 0.7544  val 0.7364  (11.7s)
+  [cnn_matched_block8] ep  19/60  loss 0.691  tr 0.7574  val 0.7314  (10.9s)
+  [cnn_matched_block8] ep  20/60  loss 0.682  tr 0.7603  val 0.6896  (11.6s)
+  [cnn_matched_block8] ep  21/60  loss 0.676  tr 0.7632  val 0.7266  (11.1s)
+  [cnn_matched_block8] ep  22/60  loss 0.670  tr 0.7645  val 0.7462  (11.6s)
+  [cnn_matched_block8] ep  23/60  loss 0.659  tr 0.7685  val 0.7452  (11.1s)
+  [cnn_matched_block8] ep  24/60  loss 0.656  tr 0.7709  val 0.7390  (11.5s)
+  [cnn_matched_block8] ep  25/60  loss 0.643  tr 0.7728  val 0.7232  (11.2s)
+  [cnn_matched_block8] ep  26/60  loss 0.636  tr 0.7780  val 0.7552  (11.4s)
+  [cnn_matched_block8] ep  27/60  loss 0.622  tr 0.7819  val 0.6702  (11.3s)
+  [cnn_matched_block8] ep  28/60  loss 0.617  tr 0.7843  val 0.6924  (11.3s)
+  [cnn_matched_block8] ep  29/60  loss 0.609  tr 0.7868  val 0.7042  (11.3s)
+  [cnn_matched_block8] ep  30/60  loss 0.603  tr 0.7877  val 0.7256  (11.1s)
+  [cnn_matched_block8] ep  31/60  loss 0.593  tr 0.7919  val 0.7020  (11.6s)
+  [cnn_matched_block8] ep  32/60  loss 0.580  tr 0.7988  val 0.7634  (11.3s)
+  [cnn_matched_block8] ep  33/60  loss 0.576  tr 0.7984  val 0.7850  (11.3s)
+  [cnn_matched_block8] ep  34/60  loss 0.559  tr 0.8034  val 0.7740  (11.1s)
+  [cnn_matched_block8] ep  35/60  loss 0.551  tr 0.8074  val 0.7534  (11.6s)
+  [cnn_matched_block8] ep  36/60  loss 0.540  tr 0.8110  val 0.7926  (11.1s)
+  [cnn_matched_block8] ep  37/60  loss 0.538  tr 0.8121  val 0.8034  (11.5s)
+  [cnn_matched_block8] ep  38/60  loss 0.515  tr 0.8208  val 0.7974  (11.3s)
+  [cnn_matched_block8] ep  39/60  loss 0.512  tr 0.8209  val 0.8030  (11.3s)
+  [cnn_matched_block8] ep  40/60  loss 0.498  tr 0.8245  val 0.8274  (11.3s)
+  [cnn_matched_block8] ep  41/60  loss 0.484  tr 0.8321  val 0.7862  (11.2s)
+  [cnn_matched_block8] ep  42/60  loss 0.477  tr 0.8314  val 0.8036  (11.3s)
+  [cnn_matched_block8] ep  43/60  loss 0.462  tr 0.8369  val 0.8408  (11.2s)
+  [cnn_matched_block8] ep  44/60  loss 0.442  tr 0.8434  val 0.8288  (11.2s)
+  [cnn_matched_block8] ep  45/60  loss 0.434  tr 0.8496  val 0.8076  (11.5s)
+  [cnn_matched_block8] ep  46/60  loss 0.419  tr 0.8537  val 0.8372  (11.2s)
+  [cnn_matched_block8] ep  47/60  loss 0.402  tr 0.8586  val 0.8432  (11.1s)
+  [cnn_matched_block8] ep  48/60  loss 0.388  tr 0.8630  val 0.8526  (11.4s)
+  [cnn_matched_block8] ep  49/60  loss 0.379  tr 0.8683  val 0.8390  (11.3s)
+  [cnn_matched_block8] ep  50/60  loss 0.367  tr 0.8712  val 0.8674  (11.4s)
+  [cnn_matched_block8] ep  51/60  loss 0.350  tr 0.8771  val 0.8604  (11.1s)
+  [cnn_matched_block8] ep  52/60  loss 0.333  tr 0.8836  val 0.8704  (11.3s)
+  [cnn_matched_block8] ep  53/60  loss 0.327  tr 0.8857  val 0.8688  (11.6s)
+  [cnn_matched_block8] ep  54/60  loss 0.311  tr 0.8916  val 0.8736  (11.2s)
+  [cnn_matched_block8] ep  55/60  loss 0.301  tr 0.8962  val 0.8760  (11.1s)
+  [cnn_matched_block8] ep  56/60  loss 0.293  tr 0.8981  val 0.8784  (11.0s)
+  [cnn_matched_block8] ep  57/60  loss 0.285  tr 0.8998  val 0.8806  (10.9s)
+  [cnn_matched_block8] ep  58/60  loss 0.277  tr 0.9042  val 0.8830  (10.9s)
+  [cnn_matched_block8] ep  59/60  loss 0.274  tr 0.9058  val 0.8814  (11.1s)
+  [cnn_matched_block8] ep  60/60  loss 0.275  tr 0.9054  val 0.8806  (11.0s)
+[saved] results/shared/history_cnn_matched_block8.csv
+[ckpt] saved results/shared/cnn_matched_block8.pt
+  retrained cnn_matched_block8: test=0.8735
+  [lr] cached mlp_family: 0.1
+  [mlp_matched_block8] ep   1/60  loss 1.743  tr 0.3688  val 0.4390  (6.3s)
+  [mlp_matched_block8] ep   2/60  loss 1.620  tr 0.4160  val 0.4836  (6.5s)
+  [mlp_matched_block8] ep   3/60  loss 1.536  tr 0.4431  val 0.4906  (6.6s)
+  [mlp_matched_block8] ep   4/60  loss 1.498  tr 0.4600  val 0.4874  (6.5s)
+  [mlp_matched_block8] ep   5/60  loss 1.474  tr 0.4702  val 0.5110  (6.6s)
+  [mlp_matched_block8] ep   6/60  loss 1.457  tr 0.4753  val 0.5058  (6.5s)
+  [mlp_matched_block8] ep   7/60  loss 1.442  tr 0.4814  val 0.5146  (6.4s)
+  [mlp_matched_block8] ep   8/60  loss 1.437  tr 0.4830  val 0.5118  (6.5s)
+  [mlp_matched_block8] ep   9/60  loss 1.428  tr 0.4848  val 0.5082  (6.5s)
+  [mlp_matched_block8] ep  10/60  loss 1.418  tr 0.4892  val 0.5222  (6.6s)
+  [mlp_matched_block8] ep  11/60  loss 1.409  tr 0.4940  val 0.5156  (6.5s)
+  [mlp_matched_block8] ep  12/60  loss 1.406  tr 0.4952  val 0.5328  (6.4s)
+  [mlp_matched_block8] ep  13/60  loss 1.395  tr 0.4966  val 0.5230  (6.4s)
+  [mlp_matched_block8] ep  14/60  loss 1.392  tr 0.4943  val 0.5288  (6.5s)
+  [mlp_matched_block8] ep  15/60  loss 1.387  tr 0.5007  val 0.5308  (6.5s)
+  [mlp_matched_block8] ep  16/60  loss 1.385  tr 0.5038  val 0.5184  (6.3s)
+  [mlp_matched_block8] ep  17/60  loss 1.378  tr 0.5027  val 0.5426  (6.5s)
+  [mlp_matched_block8] ep  18/60  loss 1.374  tr 0.5071  val 0.5386  (6.5s)
+  [mlp_matched_block8] ep  19/60  loss 1.367  tr 0.5092  val 0.5344  (6.7s)
+  [mlp_matched_block8] ep  20/60  loss 1.361  tr 0.5100  val 0.5308  (6.5s)
+  [mlp_matched_block8] ep  21/60  loss 1.357  tr 0.5128  val 0.5460  (6.4s)
+  [mlp_matched_block8] ep  22/60  loss 1.351  tr 0.5163  val 0.5484  (6.1s)
+  [mlp_matched_block8] ep  23/60  loss 1.339  tr 0.5174  val 0.5584  (6.4s)
+  [mlp_matched_block8] ep  24/60  loss 1.345  tr 0.5176  val 0.5468  (6.4s)
+  [mlp_matched_block8] ep  25/60  loss 1.333  tr 0.5232  val 0.5460  (6.5s)
+  [mlp_matched_block8] ep  26/60  loss 1.332  tr 0.5228  val 0.5484  (6.6s)
+  [mlp_matched_block8] ep  27/60  loss 1.321  tr 0.5251  val 0.5624  (6.4s)
+  [mlp_matched_block8] ep  28/60  loss 1.309  tr 0.5301  val 0.5638  (6.6s)
+  [mlp_matched_block8] ep  29/60  loss 1.309  tr 0.5319  val 0.5572  (6.6s)
+  [mlp_matched_block8] ep  30/60  loss 1.300  tr 0.5355  val 0.5616  (6.6s)
+  [mlp_matched_block8] ep  31/60  loss 1.292  tr 0.5357  val 0.5618  (6.0s)
+  [mlp_matched_block8] ep  32/60  loss 1.287  tr 0.5387  val 0.5498  (6.4s)
+  [mlp_matched_block8] ep  33/60  loss 1.282  tr 0.5408  val 0.5606  (6.4s)
+  [mlp_matched_block8] ep  34/60  loss 1.268  tr 0.5442  val 0.5582  (6.6s)
+  [mlp_matched_block8] ep  35/60  loss 1.263  tr 0.5471  val 0.5712  (6.4s)
+  [mlp_matched_block8] ep  36/60  loss 1.258  tr 0.5511  val 0.5816  (6.5s)
+  [mlp_matched_block8] ep  37/60  loss 1.248  tr 0.5521  val 0.5730  (6.5s)
+  [mlp_matched_block8] ep  38/60  loss 1.234  tr 0.5575  val 0.5834  (6.4s)
+  [mlp_matched_block8] ep  39/60  loss 1.223  tr 0.5633  val 0.5810  (6.5s)
+  [mlp_matched_block8] ep  40/60  loss 1.214  tr 0.5654  val 0.5796  (6.6s)
+  [mlp_matched_block8] ep  41/60  loss 1.202  tr 0.5703  val 0.5900  (5.3s)
+  [mlp_matched_block8] ep  42/60  loss 1.194  tr 0.5732  val 0.5980  (5.0s)
+  [mlp_matched_block8] ep  43/60  loss 1.184  tr 0.5784  val 0.6064  (6.6s)
+  [mlp_matched_block8] ep  44/60  loss 1.173  tr 0.5823  val 0.6050  (6.5s)
+  [mlp_matched_block8] ep  45/60  loss 1.160  tr 0.5849  val 0.6074  (6.8s)
+  [mlp_matched_block8] ep  46/60  loss 1.151  tr 0.5895  val 0.6150  (6.8s)
+  [mlp_matched_block8] ep  47/60  loss 1.137  tr 0.5936  val 0.6128  (6.2s)
+  [mlp_matched_block8] ep  48/60  loss 1.126  tr 0.5988  val 0.6126  (6.5s)
+  [mlp_matched_block8] ep  49/60  loss 1.109  tr 0.6058  val 0.6168  (6.4s)
+  [mlp_matched_block8] ep  50/60  loss 1.100  tr 0.6082  val 0.6298  (6.6s)
+  [mlp_matched_block8] ep  51/60  loss 1.091  tr 0.6107  val 0.6270  (6.8s)
+  [mlp_matched_block8] ep  52/60  loss 1.079  tr 0.6148  val 0.6244  (6.6s)
+  [mlp_matched_block8] ep  53/60  loss 1.061  tr 0.6209  val 0.6246  (6.5s)
+  [mlp_matched_block8] ep  54/60  loss 1.054  tr 0.6244  val 0.6324  (6.7s)
+  [mlp_matched_block8] ep  55/60  loss 1.047  tr 0.6251  val 0.6362  (6.5s)
+  [mlp_matched_block8] ep  56/60  loss 1.038  tr 0.6294  val 0.6366  (6.7s)
+  [mlp_matched_block8] ep  57/60  loss 1.030  tr 0.6332  val 0.6366  (6.8s)
+  [mlp_matched_block8] ep  58/60  loss 1.026  tr 0.6329  val 0.6374  (6.4s)
+  [mlp_matched_block8] ep  59/60  loss 1.025  tr 0.6372  val 0.6370  (6.6s)
+  [mlp_matched_block8] ep  60/60  loss 1.019  tr 0.6379  val 0.6348  (6.7s)
+[saved] results/shared/history_mlp_matched_block8.csv
+[ckpt] saved results/shared/mlp_matched_block8.pt
+  retrained mlp_matched_block8: test=0.6392
+  [lr] cached cnn_family: 0.1
+  [cnn_matched_block4] ep   1/60  loss 1.711  tr 0.3698  val 0.3876  (11.1s)
+  [cnn_matched_block4] ep   2/60  loss 1.445  tr 0.4717  val 0.4502  (11.1s)
+  [cnn_matched_block4] ep   3/60  loss 1.285  tr 0.5337  val 0.4860  (10.4s)
+  [cnn_matched_block4] ep   4/60  loss 1.193  tr 0.5706  val 0.5216  (10.5s)
+  [cnn_matched_block4] ep   5/60  loss 1.135  tr 0.5909  val 0.5308  (10.1s)
+  [cnn_matched_block4] ep   6/60  loss 1.092  tr 0.6105  val 0.5492  (10.2s)
+  [cnn_matched_block4] ep   7/60  loss 1.055  tr 0.6214  val 0.5012  (10.4s)
+  [cnn_matched_block4] ep   8/60  loss 1.031  tr 0.6314  val 0.6270  (10.4s)
+  [cnn_matched_block4] ep   9/60  loss 1.006  tr 0.6410  val 0.5392  (10.2s)
+  [cnn_matched_block4] ep  10/60  loss 0.982  tr 0.6505  val 0.5848  (10.2s)
+  [cnn_matched_block4] ep  11/60  loss 0.964  tr 0.6556  val 0.6250  (10.5s)
+  [cnn_matched_block4] ep  12/60  loss 0.948  tr 0.6602  val 0.6256  (10.1s)
+  [cnn_matched_block4] ep  13/60  loss 0.942  tr 0.6659  val 0.5998  (10.3s)
+  [cnn_matched_block4] ep  14/60  loss 0.924  tr 0.6728  val 0.6110  (10.4s)
+  [cnn_matched_block4] ep  15/60  loss 0.917  tr 0.6738  val 0.6108  (10.4s)
+  [cnn_matched_block4] ep  16/60  loss 0.909  tr 0.6761  val 0.5884  (10.2s)
+  [cnn_matched_block4] ep  17/60  loss 0.897  tr 0.6807  val 0.6086  (10.2s)
+  [cnn_matched_block4] ep  18/60  loss 0.889  tr 0.6844  val 0.6606  (10.5s)
+  [cnn_matched_block4] ep  19/60  loss 0.881  tr 0.6860  val 0.6722  (10.2s)
+  [cnn_matched_block4] ep  20/60  loss 0.869  tr 0.6925  val 0.6080  (10.2s)
+  [cnn_matched_block4] ep  21/60  loss 0.864  tr 0.6917  val 0.5078  (8.9s)
+  [cnn_matched_block4] ep  22/60  loss 0.856  tr 0.6952  val 0.7034  (11.0s)
+  [cnn_matched_block4] ep  23/60  loss 0.849  tr 0.6979  val 0.5886  (11.3s)
+  [cnn_matched_block4] ep  24/60  loss 0.836  tr 0.7030  val 0.6672  (10.8s)
+  [cnn_matched_block4] ep  25/60  loss 0.832  tr 0.7027  val 0.6694  (11.3s)
+  [cnn_matched_block4] ep  26/60  loss 0.822  tr 0.7067  val 0.6920  (10.8s)
+  [cnn_matched_block4] ep  27/60  loss 0.810  tr 0.7134  val 0.6566  (11.1s)
+  [cnn_matched_block4] ep  28/60  loss 0.803  tr 0.7150  val 0.6622  (10.9s)
+  [cnn_matched_block4] ep  29/60  loss 0.794  tr 0.7192  val 0.6462  (11.2s)
+  [cnn_matched_block4] ep  30/60  loss 0.784  tr 0.7212  val 0.6996  (11.0s)
+  [cnn_matched_block4] ep  31/60  loss 0.778  tr 0.7253  val 0.6990  (11.2s)
+  [cnn_matched_block4] ep  32/60  loss 0.771  tr 0.7276  val 0.7006  (11.0s)
+  [cnn_matched_block4] ep  33/60  loss 0.758  tr 0.7296  val 0.7020  (10.8s)
+  [cnn_matched_block4] ep  34/60  loss 0.748  tr 0.7330  val 0.7196  (11.3s)
+  [cnn_matched_block4] ep  35/60  loss 0.735  tr 0.7397  val 0.7176  (10.9s)
+  [cnn_matched_block4] ep  36/60  loss 0.722  tr 0.7432  val 0.6974  (11.1s)
+  [cnn_matched_block4] ep  37/60  loss 0.718  tr 0.7462  val 0.7186  (10.7s)
+  [cnn_matched_block4] ep  38/60  loss 0.701  tr 0.7519  val 0.7222  (11.1s)
+  [cnn_matched_block4] ep  39/60  loss 0.692  tr 0.7532  val 0.7574  (11.0s)
+  [cnn_matched_block4] ep  40/60  loss 0.677  tr 0.7615  val 0.7690  (11.0s)
+  [cnn_matched_block4] ep  41/60  loss 0.663  tr 0.7620  val 0.7188  (11.1s)
+  [cnn_matched_block4] ep  42/60  loss 0.659  tr 0.7680  val 0.7586  (10.8s)
+  [cnn_matched_block4] ep  43/60  loss 0.643  tr 0.7713  val 0.7620  (11.0s)
+  [cnn_matched_block4] ep  44/60  loss 0.625  tr 0.7777  val 0.7716  (11.0s)
+  [cnn_matched_block4] ep  45/60  loss 0.616  tr 0.7822  val 0.7584  (10.9s)
+  [cnn_matched_block4] ep  46/60  loss 0.599  tr 0.7864  val 0.7772  (11.1s)
+  [cnn_matched_block4] ep  47/60  loss 0.584  tr 0.7942  val 0.7872  (10.9s)
+  [cnn_matched_block4] ep  48/60  loss 0.568  tr 0.7985  val 0.7800  (11.3s)
+  [cnn_matched_block4] ep  49/60  loss 0.557  tr 0.8021  val 0.7736  (10.8s)
+  [cnn_matched_block4] ep  50/60  loss 0.535  tr 0.8085  val 0.7956  (11.2s)
+  [cnn_matched_block4] ep  51/60  loss 0.523  tr 0.8128  val 0.8102  (10.8s)
+  [cnn_matched_block4] ep  52/60  loss 0.511  tr 0.8202  val 0.8052  (10.9s)
+  [cnn_matched_block4] ep  53/60  loss 0.495  tr 0.8246  val 0.8190  (11.1s)
+  [cnn_matched_block4] ep  54/60  loss 0.475  tr 0.8325  val 0.8176  (10.9s)
+  [cnn_matched_block4] ep  55/60  loss 0.467  tr 0.8343  val 0.8164  (11.1s)
+  [cnn_matched_block4] ep  56/60  loss 0.457  tr 0.8390  val 0.8246  (11.0s)
+  [cnn_matched_block4] ep  57/60  loss 0.451  tr 0.8412  val 0.8272  (11.0s)
+  [cnn_matched_block4] ep  58/60  loss 0.439  tr 0.8451  val 0.8266  (10.9s)
+  [cnn_matched_block4] ep  59/60  loss 0.437  tr 0.8458  val 0.8270  (11.1s)
+  [cnn_matched_block4] ep  60/60  loss 0.434  tr 0.8481  val 0.8292  (10.8s)
+[saved] results/shared/history_cnn_matched_block4.csv
+[ckpt] saved results/shared/cnn_matched_block4.pt
+  retrained cnn_matched_block4: test=0.8208
+  [lr] cached mlp_family: 0.1
+  [mlp_matched_block4] ep   1/60  loss 1.745  tr 0.3659  val 0.4374  (5.8s)
+  [mlp_matched_block4] ep   2/60  loss 1.622  tr 0.4160  val 0.4776  (5.9s)
+  [mlp_matched_block4] ep   3/60  loss 1.536  tr 0.4442  val 0.4870  (5.7s)
+  [mlp_matched_block4] ep   4/60  loss 1.498  tr 0.4596  val 0.4874  (5.7s)
+  [mlp_matched_block4] ep   5/60  loss 1.475  tr 0.4689  val 0.5028  (5.8s)
+  [mlp_matched_block4] ep   6/60  loss 1.457  tr 0.4739  val 0.4978  (5.6s)
+  [mlp_matched_block4] ep   7/60  loss 1.441  tr 0.4802  val 0.5118  (5.7s)
+  [mlp_matched_block4] ep   8/60  loss 1.439  tr 0.4823  val 0.5130  (5.8s)
+  [mlp_matched_block4] ep   9/60  loss 1.431  tr 0.4808  val 0.5168  (5.6s)
+  [mlp_matched_block4] ep  10/60  loss 1.418  tr 0.4883  val 0.5176  (5.9s)
+  [mlp_matched_block4] ep  11/60  loss 1.412  tr 0.4945  val 0.5138  (5.8s)
+  [mlp_matched_block4] ep  12/60  loss 1.405  tr 0.4933  val 0.5268  (5.6s)
+  [mlp_matched_block4] ep  13/60  loss 1.396  tr 0.4963  val 0.5316  (6.0s)
+  [mlp_matched_block4] ep  14/60  loss 1.394  tr 0.4964  val 0.5228  (5.9s)
+  [mlp_matched_block4] ep  15/60  loss 1.391  tr 0.5002  val 0.5396  (5.7s)
+  [mlp_matched_block4] ep  16/60  loss 1.388  tr 0.5021  val 0.5276  (5.8s)
+  [mlp_matched_block4] ep  17/60  loss 1.380  tr 0.5007  val 0.5374  (5.9s)
+  [mlp_matched_block4] ep  18/60  loss 1.378  tr 0.5042  val 0.5426  (5.6s)
+  [mlp_matched_block4] ep  19/60  loss 1.370  tr 0.5071  val 0.5386  (5.8s)
+  [mlp_matched_block4] ep  20/60  loss 1.360  tr 0.5107  val 0.5358  (5.8s)
+  [mlp_matched_block4] ep  21/60  loss 1.362  tr 0.5111  val 0.5420  (5.9s)
+  [mlp_matched_block4] ep  22/60  loss 1.354  tr 0.5120  val 0.5488  (5.4s)
+  [mlp_matched_block4] ep  23/60  loss 1.344  tr 0.5181  val 0.5526  (5.8s)
+  [mlp_matched_block4] ep  24/60  loss 1.347  tr 0.5160  val 0.5602  (5.7s)
+  [mlp_matched_block4] ep  25/60  loss 1.335  tr 0.5186  val 0.5624  (5.9s)
+  [mlp_matched_block4] ep  26/60  loss 1.333  tr 0.5224  val 0.5548  (5.7s)
+  [mlp_matched_block4] ep  27/60  loss 1.327  tr 0.5252  val 0.5572  (5.9s)
+  [mlp_matched_block4] ep  28/60  loss 1.314  tr 0.5286  val 0.5608  (5.6s)
+  [mlp_matched_block4] ep  29/60  loss 1.310  tr 0.5306  val 0.5526  (5.7s)
+  [mlp_matched_block4] ep  30/60  loss 1.304  tr 0.5332  val 0.5666  (5.6s)
+  [mlp_matched_block4] ep  31/60  loss 1.295  tr 0.5337  val 0.5558  (5.8s)
+  [mlp_matched_block4] ep  32/60  loss 1.288  tr 0.5372  val 0.5482  (5.9s)
+  [mlp_matched_block4] ep  33/60  loss 1.283  tr 0.5380  val 0.5698  (5.8s)
+  [mlp_matched_block4] ep  34/60  loss 1.276  tr 0.5412  val 0.5576  (5.0s)
+  [mlp_matched_block4] ep  35/60  loss 1.265  tr 0.5436  val 0.5682  (5.6s)
+  [mlp_matched_block4] ep  36/60  loss 1.259  tr 0.5497  val 0.5768  (5.9s)
+  [mlp_matched_block4] ep  37/60  loss 1.254  tr 0.5510  val 0.5794  (5.8s)
+  [mlp_matched_block4] ep  38/60  loss 1.238  tr 0.5557  val 0.5824  (5.7s)
+  [mlp_matched_block4] ep  39/60  loss 1.227  tr 0.5638  val 0.5896  (5.9s)
+  [mlp_matched_block4] ep  40/60  loss 1.214  tr 0.5651  val 0.5782  (5.7s)
+  [mlp_matched_block4] ep  41/60  loss 1.206  tr 0.5680  val 0.5938  (5.8s)
+  [mlp_matched_block4] ep  42/60  loss 1.198  tr 0.5715  val 0.5966  (5.6s)
+  [mlp_matched_block4] ep  43/60  loss 1.188  tr 0.5762  val 0.5994  (5.3s)
+  [mlp_matched_block4] ep  44/60  loss 1.175  tr 0.5798  val 0.6132  (5.7s)
+  [mlp_matched_block4] ep  45/60  loss 1.164  tr 0.5844  val 0.6014  (5.4s)
+  [mlp_matched_block4] ep  46/60  loss 1.155  tr 0.5877  val 0.6150  (5.1s)
+  [mlp_matched_block4] ep  47/60  loss 1.140  tr 0.5924  val 0.6180  (5.6s)
+  [mlp_matched_block4] ep  48/60  loss 1.133  tr 0.5992  val 0.6112  (5.7s)
+  [mlp_matched_block4] ep  49/60  loss 1.115  tr 0.6053  val 0.6242  (5.5s)
+  [mlp_matched_block4] ep  50/60  loss 1.105  tr 0.6045  val 0.6196  (5.6s)
+  [mlp_matched_block4] ep  51/60  loss 1.093  tr 0.6140  val 0.6278  (5.5s)
+  [mlp_matched_block4] ep  52/60  loss 1.085  tr 0.6119  val 0.6208  (5.7s)
+  [mlp_matched_block4] ep  53/60  loss 1.066  tr 0.6200  val 0.6316  (5.5s)
+  [mlp_matched_block4] ep  54/60  loss 1.058  tr 0.6238  val 0.6328  (5.5s)
+  [mlp_matched_block4] ep  55/60  loss 1.051  tr 0.6262  val 0.6360  (5.5s)
+  [mlp_matched_block4] ep  56/60  loss 1.040  tr 0.6319  val 0.6340  (5.8s)
+  [mlp_matched_block4] ep  57/60  loss 1.034  tr 0.6339  val 0.6374  (5.8s)
+  [mlp_matched_block4] ep  58/60  loss 1.029  tr 0.6345  val 0.6394  (5.8s)
+  [mlp_matched_block4] ep  59/60  loss 1.029  tr 0.6340  val 0.6394  (5.4s)
+  [mlp_matched_block4] ep  60/60  loss 1.021  tr 0.6385  val 0.6390  (5.5s)
+[saved] results/shared/history_mlp_matched_block4.csv
+[ckpt] saved results/shared/mlp_matched_block4.pt
+  retrained mlp_matched_block4: test=0.6398
+[saved] results/q2/c_retrained_table.csv
+[plot] results/q2/c_blocksweep.png
+[plot] results/q2/c_confidence_hist.png
+[plot] results/q2/c_confusion_clean.png
+[plot] results/q2/c_confusion_block8.png
+[plot] results/q2/c_confusion_occlude12.png
+[plot] results/q2/c_confident_errors_block8.png
+[saved] results/q2/c_results.json
+[saved] results/q2/q2_summary.json
+
+==============================================================================
+Q2 done -> results/q2/
+==============================================================================
+exit 0

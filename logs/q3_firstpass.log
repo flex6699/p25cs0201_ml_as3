@@ -1,0 +1,169 @@
+[device] cuda (NVIDIA RTX A6000)
+[data] train=45000 val=5000 test=10000  mean=(0.4913, 0.4822, 0.4467) std=(0.247, 0.2435, 0.2617)
+
+==============================================================================
+Q3(a)  three bottleneck sizes
+==============================================================================
+  [ae_latent16] ep   2/40 train_mse=0.01793 val_mse=0.01939 (17.12 dB)
+  [ae_latent16] ep   4/40 train_mse=0.01749 val_mse=0.01779 (17.50 dB)
+  [ae_latent16] ep   6/40 train_mse=0.01726 val_mse=0.01736 (17.60 dB)
+  [ae_latent16] ep   8/40 train_mse=0.01708 val_mse=0.01770 (17.52 dB)
+  [ae_latent16] ep  10/40 train_mse=0.01699 val_mse=0.01806 (17.43 dB)
+  [ae_latent16] ep  12/40 train_mse=0.01685 val_mse=0.01703 (17.69 dB)
+  [ae_latent16] ep  14/40 train_mse=0.01680 val_mse=0.01715 (17.66 dB)
+  [ae_latent16] ep  16/40 train_mse=0.01673 val_mse=0.01700 (17.70 dB)
+  [ae_latent16] ep  18/40 train_mse=0.01668 val_mse=0.01689 (17.72 dB)
+  [ae_latent16] ep  20/40 train_mse=0.01660 val_mse=0.01712 (17.66 dB)
+  [ae_latent16] ep  22/40 train_mse=0.01653 val_mse=0.01669 (17.77 dB)
+  [ae_latent16] ep  24/40 train_mse=0.01646 val_mse=0.01708 (17.67 dB)
+  [ae_latent16] ep  26/40 train_mse=0.01637 val_mse=0.01668 (17.78 dB)
+  [ae_latent16] ep  28/40 train_mse=0.01626 val_mse=0.01641 (17.85 dB)
+  [ae_latent16] ep  30/40 train_mse=0.01621 val_mse=0.01632 (17.87 dB)
+  [ae_latent16] ep  32/40 train_mse=0.01615 val_mse=0.01652 (17.82 dB)
+  [ae_latent16] ep  34/40 train_mse=0.01605 val_mse=0.01625 (17.89 dB)
+  [ae_latent16] ep  36/40 train_mse=0.01599 val_mse=0.01612 (17.93 dB)
+  [ae_latent16] ep  38/40 train_mse=0.01593 val_mse=0.01608 (17.94 dB)
+  [ae_latent16] ep  40/40 train_mse=0.01591 val_mse=0.01607 (17.94 dB)
+[saved] results/shared/history_ae_latent16.csv
+[ckpt] saved results/shared/ae_latent16.pt
+  ae_latent16: params=1.26M val_mse=0.01607 (17.94 dB)
+  [ae_latent64] ep   2/40 train_mse=0.01329 val_mse=0.01603 (17.95 dB)
+  [ae_latent64] ep   4/40 train_mse=0.00977 val_mse=0.00996 (20.02 dB)
+  [ae_latent64] ep   6/40 train_mse=0.00894 val_mse=0.00953 (20.21 dB)
+  [ae_latent64] ep   8/40 train_mse=0.00863 val_mse=0.00876 (20.58 dB)
+  [ae_latent64] ep  10/40 train_mse=0.00847 val_mse=0.00905 (20.43 dB)
+  [ae_latent64] ep  12/40 train_mse=0.00824 val_mse=0.00823 (20.85 dB)
+  [ae_latent64] ep  14/40 train_mse=0.00818 val_mse=0.00886 (20.53 dB)
+  [ae_latent64] ep  16/40 train_mse=0.00810 val_mse=0.00830 (20.81 dB)
+  [ae_latent64] ep  18/40 train_mse=0.00803 val_mse=0.00814 (20.90 dB)
+  [ae_latent64] ep  20/40 train_mse=0.00794 val_mse=0.00788 (21.04 dB)
+  [ae_latent64] ep  22/40 train_mse=0.00784 val_mse=0.00806 (20.94 dB)
+  [ae_latent64] ep  24/40 train_mse=0.00776 val_mse=0.00825 (20.83 dB)
+  [ae_latent64] ep  26/40 train_mse=0.00765 val_mse=0.00752 (21.24 dB)
+  [ae_latent64] ep  28/40 train_mse=0.00754 val_mse=0.00743 (21.29 dB)
+  [ae_latent64] ep  30/40 train_mse=0.00746 val_mse=0.00749 (21.26 dB)
+  [ae_latent64] ep  32/40 train_mse=0.00738 val_mse=0.00746 (21.27 dB)
+  [ae_latent64] ep  34/40 train_mse=0.00729 val_mse=0.00719 (21.43 dB)
+  [ae_latent64] ep  36/40 train_mse=0.00720 val_mse=0.00704 (21.53 dB)
+  [ae_latent64] ep  38/40 train_mse=0.00714 val_mse=0.00698 (21.56 dB)
+  [ae_latent64] ep  40/40 train_mse=0.00710 val_mse=0.00697 (21.57 dB)
+[saved] results/shared/history_ae_latent64.csv
+[ckpt] saved results/shared/ae_latent64.pt
+  ae_latent64: params=1.55M val_mse=0.00697 (21.57 dB)
+  [ae_latent256] ep   2/40 train_mse=0.01327 val_mse=0.01268 (18.97 dB)
+  [ae_latent256] ep   4/40 train_mse=0.00936 val_mse=0.00903 (20.45 dB)
+  [ae_latent256] ep   6/40 train_mse=0.00708 val_mse=0.00817 (20.88 dB)
+  [ae_latent256] ep   8/40 train_mse=0.00606 val_mse=0.00633 (21.99 dB)
+  [ae_latent256] ep  10/40 train_mse=0.00538 val_mse=0.00585 (22.33 dB)
+  [ae_latent256] ep  12/40 train_mse=0.00494 val_mse=0.00527 (22.78 dB)
+  [ae_latent256] ep  14/40 train_mse=0.00480 val_mse=0.00622 (22.06 dB)
+  [ae_latent256] ep  16/40 train_mse=0.00460 val_mse=0.00513 (22.90 dB)
+  [ae_latent256] ep  18/40 train_mse=0.00433 val_mse=0.00457 (23.40 dB)
+  [ae_latent256] ep  20/40 train_mse=0.00406 val_mse=0.00402 (23.96 dB)
+  [ae_latent256] ep  22/40 train_mse=0.00380 val_mse=0.00394 (24.05 dB)
+  [ae_latent256] ep  24/40 train_mse=0.00364 val_mse=0.00413 (23.84 dB)
+  [ae_latent256] ep  26/40 train_mse=0.00350 val_mse=0.00331 (24.80 dB)
+  [ae_latent256] ep  28/40 train_mse=0.00334 val_mse=0.00319 (24.96 dB)
+  [ae_latent256] ep  30/40 train_mse=0.00321 val_mse=0.00344 (24.63 dB)
+  [ae_latent256] ep  32/40 train_mse=0.00308 val_mse=0.00297 (25.28 dB)
+  [ae_latent256] ep  34/40 train_mse=0.00291 val_mse=0.00271 (25.66 dB)
+  [ae_latent256] ep  36/40 train_mse=0.00281 val_mse=0.00263 (25.80 dB)
+  [ae_latent256] ep  38/40 train_mse=0.00275 val_mse=0.00255 (25.94 dB)
+  [ae_latent256] ep  40/40 train_mse=0.00272 val_mse=0.00252 (25.98 dB)
+[saved] results/shared/history_ae_latent256.csv
+[ckpt] saved results/shared/ae_latent256.pt
+  ae_latent256: params=2.73M val_mse=0.00252 (25.98 dB)
+[saved] results/q3/a_autoencoder_table.csv
+[plot] results/q3/a_ae_curves.png
+[plot] results/q3/a_reconstructions.png
+[saved] results/q3/a_results.json
+
+==============================================================================
+Q3(b)  denoising autoencoder and the fixed classifier
+==============================================================================
+[ckpt] loaded results/shared/cnn_matched_clean.pt
+  [dae_latent256_mask16] ep   2/40 train_mse=0.01949 val_mse=0.01907 (17.20 dB)
+  [dae_latent256_mask16] ep   4/40 train_mse=0.01525 val_mse=0.01607 (17.94 dB)
+  [dae_latent256_mask16] ep   6/40 train_mse=0.01391 val_mse=0.01455 (18.37 dB)
+  [dae_latent256_mask16] ep   8/40 train_mse=0.01281 val_mse=0.01331 (18.76 dB)
+  [dae_latent256_mask16] ep  10/40 train_mse=0.01212 val_mse=0.01264 (18.98 dB)
+  [dae_latent256_mask16] ep  12/40 train_mse=0.01143 val_mse=0.01181 (19.28 dB)
+  [dae_latent256_mask16] ep  14/40 train_mse=0.01106 val_mse=0.01115 (19.53 dB)
+  [dae_latent256_mask16] ep  16/40 train_mse=0.01077 val_mse=0.01123 (19.50 dB)
+  [dae_latent256_mask16] ep  18/40 train_mse=0.01049 val_mse=0.01106 (19.56 dB)
+  [dae_latent256_mask16] ep  20/40 train_mse=0.01023 val_mse=0.01039 (19.83 dB)
+  [dae_latent256_mask16] ep  22/40 train_mse=0.01001 val_mse=0.01016 (19.93 dB)
+  [dae_latent256_mask16] ep  24/40 train_mse=0.00978 val_mse=0.00995 (20.02 dB)
+  [dae_latent256_mask16] ep  26/40 train_mse=0.00957 val_mse=0.00973 (20.12 dB)
+  [dae_latent256_mask16] ep  28/40 train_mse=0.00926 val_mse=0.00939 (20.27 dB)
+  [dae_latent256_mask16] ep  30/40 train_mse=0.00905 val_mse=0.00919 (20.37 dB)
+  [dae_latent256_mask16] ep  32/40 train_mse=0.00890 val_mse=0.00895 (20.48 dB)
+  [dae_latent256_mask16] ep  34/40 train_mse=0.00869 val_mse=0.00877 (20.57 dB)
+  [dae_latent256_mask16] ep  36/40 train_mse=0.00856 val_mse=0.00862 (20.65 dB)
+  [dae_latent256_mask16] ep  38/40 train_mse=0.00848 val_mse=0.00850 (20.70 dB)
+  [dae_latent256_mask16] ep  40/40 train_mse=0.00844 val_mse=0.00849 (20.71 dB)
+[saved] results/shared/history_dae_latent256_mask16.csv
+[ckpt] saved results/shared/dae_latent256_mask16.pt
+  clean images                                     acc=0.9249 conf=0.956 mse=0.00000
+  masked images (16x16)                            acc=0.5165 conf=0.771 mse=0.06930
+  clean-AE reconstruction of masked                acc=0.2814 conf=0.728 mse=0.06888
+  denoising-AE reconstruction of masked            acc=0.2847 conf=0.680 mse=0.00856
+  clean-AE reconstruction of clean                 acc=0.5226 conf=0.769 mse=0.00254
+  denoising-AE reconstruction of clean             acc=0.3484 conf=0.713 mse=0.00411
+[saved] results/q3/b_denoising_table.csv
+{
+  "corruption": {
+    "type": "random square mask (set to black)",
+    "mask_size": 16,
+    "fraction_of_pixels": 0.25,
+    "applied_to": "fixed masks for validation and test (seeded), a fresh random mask every batch during training",
+    "why": "the masked pixels are lost but natural images are spatially redundant, so the hole can plausibly be inferred from its surroundings"
+  },
+  "denoising_protocol": {
+    "input": "masked training image",
+    "target": "clean training image",
+    "labels_used": false,
+    "epochs": 40,
+    "optimiser": "Adam",
+    "lr": 0.002,
+    "architecture": "identical to the selected clean AE"
+  },
+  "classifier": {
+    "name": "cnn_matched_clean (introduced in Q1(a))",
+    "params": 1148874,
+    "frozen": true
+  },
+  "accuracy": {
+    "clean images": 0.9249,
+    "masked images (16x16)": 0.5165,
+    "clean-AE reconstruction of masked": 0.2814,
+    "denoising-AE reconstruction of masked": 0.2847,
+    "clean-AE reconstruction of clean": 0.5226,
+    "denoising-AE reconstruction of clean": 0.3484
+  },
+  "accuracy_recovered_fraction": -0.5676,
+  "clean_ae_baseline_recovered_fraction": -0.5757,
+  "autoencoder_cost_on_clean_images": 0.5765
+}
+[saved] results/q3/b_results.json
+[plot] results/q3/b_denoising_examples.png
+
+==============================================================================
+Q3(c)  how much class information is in the frozen codes?
+==============================================================================
+  [AE latent 16] val=0.3210 test=0.3340
+  [AE latent 64] val=0.3644 test=0.3799
+  [AE latent 256] val=0.4006 test=0.4082
+  [DAE latent 256] val=0.4330 test=0.4370
+  [CNN penultimate (supervised, Q1a)] val=0.9360 test=0.9228
+  [raw pixels] val=0.3984 test=0.3990
+[saved] results/q3/c_probe_table.csv
+[plot] results/q3/c_recon_vs_probe.png
+[saved] results/shared/features_q4.npz  (representation = CNN penultimate (supervised, Q1a))
+[saved] results/q3/c_results.json
+[saved] results/q3/q3_summary.json
+
+==============================================================================
+Q3 done -> results/q3/
+==============================================================================
+exit 0

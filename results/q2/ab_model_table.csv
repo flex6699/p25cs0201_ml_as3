@@ -1,0 +1,5 @@
+model,input,architecture,params,lr,epochs,train_acc,val_acc,test_acc,mean_confidence,ece
+MLP,clean,MLP 353-176,1149901,0.1,60,0.6373,0.6366,0.638,0.6274,0.017
+CNN,clean,CNN width 64,1148874,0.1,60,0.994,0.9374,0.9249,0.956,0.0313
+MLP,permuted,MLP 353-176,1149901,0.1,60,0.6374,0.6372,0.6359,0.6266,0.0114
+CNN,permuted,CNN width 64,1148874,0.1,60,0.6984,0.6684,0.6654,0.688,0.0272

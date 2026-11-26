@@ -1,0 +1,140 @@
+{
+  "mode": "full",
+  "seed": 250201,
+  "results": {
+    "a": {
+      "rows": [
+        {
+          "model": "ae_latent16",
+          "bottleneck": 16,
+          "compression_vs_3072_pixels": 192.0,
+          "params": 1258003,
+          "val_mse": 0.016071,
+          "val_psnr_db": 17.94
+        },
+        {
+          "model": "ae_latent64",
+          "bottleneck": 64,
+          "compression_vs_3072_pixels": 48.0,
+          "params": 1552963,
+          "val_mse": 0.006969,
+          "val_psnr_db": 21.568
+        },
+        {
+          "model": "ae_latent256",
+          "bottleneck": 256,
+          "compression_vs_3072_pixels": 12.0,
+          "params": 2732803,
+          "val_mse": 0.002524,
+          "val_psnr_db": 25.979,
+          "test_mse": 0.002537,
+          "test_psnr_db": 25.956
+        }
+      ],
+      "selected_latent": 256,
+      "selection_rule": "lowest validation reconstruction MSE",
+      "selected_test_mse": 0.002537428323427836,
+      "selected_test_psnr_db": 25.95606216735647,
+      "note": "Reconstruction error alone always prefers the widest bottleneck; part (c) checks whether that is also the best code for classification."
+    },
+    "b": {
+      "corruption": {
+        "type": "random square mask (set to black)",
+        "mask_size": 16,
+        "fraction_of_pixels": 0.25,
+        "applied_to": "fixed masks for validation and test (seeded), a fresh random mask every batch during training",
+        "why": "the masked pixels are lost but natural images are spatially redundant, so the hole can plausibly be inferred from its surroundings"
+      },
+      "denoising_protocol": {
+        "input": "masked training image",
+        "target": "clean training image",
+        "labels_used": false,
+        "epochs": 40,
+        "optimiser": "Adam",
+        "lr": 0.002,
+        "architecture": "identical to the selected clean AE"
+      },
+      "classifier": {
+        "name": "cnn_matched_clean (introduced in Q1(a))",
+        "params": 1148874,
+        "frozen": true
+      },
+      "accuracy": {
+        "clean images": 0.9249,
+        "masked images (16x16)": 0.5165,
+        "clean-AE reconstruction of masked": 0.2814,
+        "denoising-AE reconstruction of masked": 0.2847,
+        "clean-AE reconstruction of clean": 0.5226,
+        "denoising-AE reconstruction of clean": 0.3484,
+        "clean-AE fill of hole only (observed pixels kept)": 0.5354,
+        "denoising-AE fill of hole only (observed pixels kept)": 0.7365
+      },
+      "accuracy_recovered_fraction": -0.5676,
+      "dae_hole_fill_recovered_fraction": 0.5387,
+      "clean_ae_hole_fill_recovered_fraction": 0.0463,
+      "clean_ae_baseline_recovered_fraction": -0.5757,
+      "autoencoder_cost_on_clean_images": 0.5765
+    },
+    "c": {
+      "rows": [
+        {
+          "representation": "AE latent 16",
+          "dim": 16,
+          "test_recon_mse_clean_input": 0.016157,
+          "test_psnr_db": 17.916,
+          "probe_val_acc": 0.321,
+          "probe_test_acc": 0.334,
+          "trained_on": "clean->clean"
+        },
+        {
+          "representation": "AE latent 64",
+          "dim": 64,
+          "test_recon_mse_clean_input": 0.007015,
+          "test_psnr_db": 21.54,
+          "probe_val_acc": 0.3644,
+          "probe_test_acc": 0.3799,
+          "trained_on": "clean->clean"
+        },
+        {
+          "representation": "AE latent 256",
+          "dim": 256,
+          "test_recon_mse_clean_input": 0.002537,
+          "test_psnr_db": 25.956,
+          "probe_val_acc": 0.4006,
+          "probe_test_acc": 0.4082,
+          "trained_on": "clean->clean"
+        },
+        {
+          "representation": "DAE latent 256",
+          "dim": 256,
+          "test_recon_mse_clean_input": 0.00411,
+          "test_psnr_db": 23.862,
+          "probe_val_acc": 0.433,
+          "probe_test_acc": 0.437,
+          "trained_on": "masked->clean"
+        },
+        {
+          "representation": "CNN penultimate (supervised, Q1a)",
+          "dim": 256,
+          "test_recon_mse_clean_input": null,
+          "test_psnr_db": null,
+          "probe_val_acc": 0.936,
+          "probe_test_acc": 0.9228,
+          "trained_on": "clean images + labels (supervised)"
+        },
+        {
+          "representation": "raw pixels (3072-d)",
+          "dim": 3072,
+          "test_recon_mse_clean_input": 0.0,
+          "test_psnr_db": Infinity,
+          "probe_val_acc": 0.3984,
+          "probe_test_acc": 0.399,
+          "trained_on": "-"
+        }
+      ],
+      "spearman_rho_between_minus_mse_and_probe_acc_over_AEs": 1.0,
+      "representation_exported_for_q4": "CNN penultimate (supervised, Q1a)",
+      "selected_by": "highest linear-probe validation accuracy among the learned representations (AE codes, DAE code, supervised CNN features)"
+    }
+  }
+}

@@ -1,0 +1,406 @@
+{
+  "fairness": {
+    "statement": "Every model in this comparison is trained with the identical recipe; only the quantity under study (parameter count, or the presence of the pixel permutation) is allowed to change.",
+    "controlled": {
+      "optimiser": {
+        "name": "sgd",
+        "momentum": 0.9,
+        "nesterov": true,
+        "weight_decay": 0.0005,
+        "schedule": "cosine",
+        "warmup_epochs": 2,
+        "grad_clip": 5.0
+      },
+      "epochs": 60,
+      "batch_size": 128,
+      "augmentation": "random crop (pad 4, reflect) + horizontal flip, applied before the pixel transform",
+      "lr_selection": "same grid [0.2, 0.1, 0.05, 0.02], searched on the validation split only, one search per model family",
+      "data": "identical 45k/5k stratified split, seed 250201",
+      "model_selection": "validation accuracy only; the test set is touched once"
+    }
+  },
+  "matched_pair": {
+    "target_params": 1150000,
+    "mlp_hidden": [
+      353,
+      176
+    ],
+    "mlp_params": 1149901,
+    "cnn_width": 64,
+    "cnn_params": 1148874,
+    "param_ratio_cnn_over_mlp": 0.9991
+  },
+  "rows": [
+    {
+      "model": "MLP",
+      "variant": "clean pixels",
+      "hidden": "96-48",
+      "params": 300442,
+      "lr": 0.1,
+      "train_acc": 0.562,
+      "best_val_acc": 0.5906,
+      "test_acc": 0.5833
+    },
+    {
+      "model": "MLP",
+      "variant": "clean pixels",
+      "hidden": "353-176",
+      "params": 1149901,
+      "lr": 0.1,
+      "train_acc": 0.6373,
+      "best_val_acc": 0.6366,
+      "test_acc": 0.638
+    },
+    {
+      "model": "MLP",
+      "variant": "clean pixels",
+      "hidden": "1101-550",
+      "params": 3998285,
+      "lr": 0.1,
+      "train_acc": 0.6825,
+      "best_val_acc": 0.6648,
+      "test_acc": 0.6626
+    },
+    {
+      "model": "MLP",
+      "variant": "clean pixels",
+      "hidden": "3360-1680",
+      "params": 15998650,
+      "lr": 0.1,
+      "train_acc": 0.7073,
+      "best_val_acc": 0.6752,
+      "test_acc": 0.6729
+    },
+    {
+      "model": "MLP",
+      "variant": "permuted pixels",
+      "hidden": "353-176",
+      "params": 1149901,
+      "lr": 0.1,
+      "train_acc": 0.6374,
+      "best_val_acc": 0.6372,
+      "test_acc": 0.6359
+    },
+    {
+      "model": "CNN",
+      "variant": "clean pixels",
+      "hidden": "width 64",
+      "params": 1148874,
+      "lr": 0.1,
+      "train_acc": 0.994,
+      "best_val_acc": 0.9374,
+      "test_acc": 0.9249
+    },
+    {
+      "model": "CNN",
+      "variant": "permuted pixels",
+      "hidden": "width 64",
+      "params": 1148874,
+      "lr": 0.1,
+      "train_acc": 0.6984,
+      "best_val_acc": 0.6684,
+      "test_acc": 0.6654
+    }
+  ],
+  "verdict": {
+    "capacity_ladder_test_acc": {
+      "96-48": 0.5833,
+      "353-176": 0.638,
+      "1101-550": 0.6626,
+      "3360-1680": 0.6729
+    },
+    "mlp_clean_vs_permuted": {
+      "clean": 0.638,
+      "permuted": 0.6359
+    },
+    "cnn_clean_vs_permuted": {
+      "clean": 0.9249,
+      "permuted": 0.6654
+    },
+    "mlp_permutation_drop": 0.0021,
+    "cnn_permutation_drop": 0.2595,
+    "structure_value_at_matched_params": 0.2869
+  },
+  "models": {
+    "mlp_0p30M": {
+      "name": "mlp_0p30M",
+      "params": 300442,
+      "lr": 0.1,
+      "lr_trials": [
+        {
+          "lr": 0.2,
+          "val_acc": 0.5354
+        },
+        {
+          "lr": 0.1,
+          "val_acc": 0.5446
+        },
+        {
+          "lr": 0.05,
+          "val_acc": 0.539
+        },
+        {
+          "lr": 0.02,
+          "val_acc": 0.5352
+        }
+      ],
+      "epochs": 60,
+      "batch_size": 128,
+      "augment": true,
+      "transform": "clean",
+      "optimiser": {
+        "name": "sgd",
+        "momentum": 0.9,
+        "nesterov": true,
+        "weight_decay": 0.0005,
+        "schedule": "cosine",
+        "warmup_epochs": 2,
+        "grad_clip": 5.0
+      },
+      "best_val_acc": 0.5906,
+      "final_val_acc": 0.5886,
+      "final_train_acc": 0.562,
+      "test_acc": 0.5833
+    },
+    "mlp_matched_clean": {
+      "name": "mlp_matched_clean",
+      "params": 1149901,
+      "lr": 0.1,
+      "lr_trials": [
+        {
+          "lr": 0.2,
+          "val_acc": 0.5354
+        },
+        {
+          "lr": 0.1,
+          "val_acc": 0.5446
+        },
+        {
+          "lr": 0.05,
+          "val_acc": 0.539
+        },
+        {
+          "lr": 0.02,
+          "val_acc": 0.5352
+        }
+      ],
+      "epochs": 60,
+      "batch_size": 128,
+      "augment": true,
+      "transform": "clean",
+      "optimiser": {
+        "name": "sgd",
+        "momentum": 0.9,
+        "nesterov": true,
+        "weight_decay": 0.0005,
+        "schedule": "cosine",
+        "warmup_epochs": 2,
+        "grad_clip": 5.0
+      },
+      "best_val_acc": 0.6366,
+      "final_val_acc": 0.6366,
+      "final_train_acc": 0.6373333333333333,
+      "test_acc": 0.638
+    },
+    "mlp_4p00M": {
+      "name": "mlp_4p00M",
+      "params": 3998285,
+      "lr": 0.1,
+      "lr_trials": [
+        {
+          "lr": 0.2,
+          "val_acc": 0.5354
+        },
+        {
+          "lr": 0.1,
+          "val_acc": 0.5446
+        },
+        {
+          "lr": 0.05,
+          "val_acc": 0.539
+        },
+        {
+          "lr": 0.02,
+          "val_acc": 0.5352
+        }
+      ],
+      "epochs": 60,
+      "batch_size": 128,
+      "augment": true,
+      "transform": "clean",
+      "optimiser": {
+        "name": "sgd",
+        "momentum": 0.9,
+        "nesterov": true,
+        "weight_decay": 0.0005,
+        "schedule": "cosine",
+        "warmup_epochs": 2,
+        "grad_clip": 5.0
+      },
+      "best_val_acc": 0.6648,
+      "final_val_acc": 0.6648,
+      "final_train_acc": 0.6825333333333333,
+      "test_acc": 0.6626
+    },
+    "mlp_16p00M": {
+      "name": "mlp_16p00M",
+      "params": 15998650,
+      "lr": 0.1,
+      "lr_trials": [
+        {
+          "lr": 0.2,
+          "val_acc": 0.5354
+        },
+        {
+          "lr": 0.1,
+          "val_acc": 0.5446
+        },
+        {
+          "lr": 0.05,
+          "val_acc": 0.539
+        },
+        {
+          "lr": 0.02,
+          "val_acc": 0.5352
+        }
+      ],
+      "epochs": 60,
+      "batch_size": 128,
+      "augment": true,
+      "transform": "clean",
+      "optimiser": {
+        "name": "sgd",
+        "momentum": 0.9,
+        "nesterov": true,
+        "weight_decay": 0.0005,
+        "schedule": "cosine",
+        "warmup_epochs": 2,
+        "grad_clip": 5.0
+      },
+      "best_val_acc": 0.6752,
+      "final_val_acc": 0.6752,
+      "final_train_acc": 0.7072666666666667,
+      "test_acc": 0.6729
+    },
+    "mlp_matched_perm": {
+      "name": "mlp_matched_perm",
+      "params": 1149901,
+      "lr": 0.1,
+      "lr_trials": [
+        {
+          "lr": 0.2,
+          "val_acc": 0.5354
+        },
+        {
+          "lr": 0.1,
+          "val_acc": 0.5446
+        },
+        {
+          "lr": 0.05,
+          "val_acc": 0.539
+        },
+        {
+          "lr": 0.02,
+          "val_acc": 0.5352
+        }
+      ],
+      "epochs": 60,
+      "batch_size": 128,
+      "augment": true,
+      "transform": "pixelperm",
+      "optimiser": {
+        "name": "sgd",
+        "momentum": 0.9,
+        "nesterov": true,
+        "weight_decay": 0.0005,
+        "schedule": "cosine",
+        "warmup_epochs": 2,
+        "grad_clip": 5.0
+      },
+      "best_val_acc": 0.6372,
+      "final_val_acc": 0.6372,
+      "final_train_acc": 0.6373555555555556,
+      "test_acc": 0.6359
+    },
+    "cnn_matched_clean": {
+      "name": "cnn_matched_clean",
+      "params": 1148874,
+      "lr": 0.1,
+      "lr_trials": [
+        {
+          "lr": 0.2,
+          "val_acc": 0.9034
+        },
+        {
+          "lr": 0.1,
+          "val_acc": 0.906
+        },
+        {
+          "lr": 0.05,
+          "val_acc": 0.898
+        },
+        {
+          "lr": 0.02,
+          "val_acc": 0.8918
+        }
+      ],
+      "epochs": 60,
+      "batch_size": 128,
+      "augment": true,
+      "transform": "clean",
+      "optimiser": {
+        "name": "sgd",
+        "momentum": 0.9,
+        "nesterov": true,
+        "weight_decay": 0.0005,
+        "schedule": "cosine",
+        "warmup_epochs": 2,
+        "grad_clip": 5.0
+      },
+      "best_val_acc": 0.9374,
+      "final_val_acc": 0.9374,
+      "final_train_acc": 0.9940222222222223,
+      "test_acc": 0.9249
+    },
+    "cnn_matched_perm": {
+      "name": "cnn_matched_perm",
+      "params": 1148874,
+      "lr": 0.1,
+      "lr_trials": [
+        {
+          "lr": 0.2,
+          "val_acc": 0.9034
+        },
+        {
+          "lr": 0.1,
+          "val_acc": 0.906
+        },
+        {
+          "lr": 0.05,
+          "val_acc": 0.898
+        },
+        {
+          "lr": 0.02,
+          "val_acc": 0.8918
+        }
+      ],
+      "epochs": 60,
+      "batch_size": 128,
+      "augment": true,
+      "transform": "pixelperm",
+      "optimiser": {
+        "name": "sgd",
+        "momentum": 0.9,
+        "nesterov": true,
+        "weight_decay": 0.0005,
+        "schedule": "cosine",
+        "warmup_epochs": 2,
+        "grad_clip": 5.0
+      },
+      "best_val_acc": 0.6684,
+      "final_val_acc": 0.6684,
+      "final_train_acc": 0.6984222222222223,
+      "test_acc": 0.6654
+    }
+  }
+}

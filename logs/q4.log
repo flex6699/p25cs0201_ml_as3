@@ -1,0 +1,88 @@
+[rep] fixed representation = CNN penultimate (supervised, Q1a), dim = 256
+[data] train=45000 val=5000 test=10000  mean=(0.4913, 0.4822, 0.4467) std=(0.247, 0.2435, 0.2617)
+
+==============================================================================
+Q4(a)  C x kernel sweep
+==============================================================================
+  sweep fitted on 10000 stratified training codes (compute budget; stated in the report), validated on 5000
+  linear   C=0.001    train=0.9983 val=0.9392 SV=0.178 (1.3s)
+  linear   C=0.01     train=0.9995 val=0.9386 SV=0.071 (0.5s)
+  linear   C=0.1      train=0.9999 val=0.9370 SV=0.051 (0.4s)
+  linear   C=1        train=1.0000 val=0.9362 SV=0.050 (0.4s)
+  linear   C=10       train=1.0000 val=0.9362 SV=0.050 (0.4s)
+  linear   C=100      train=1.0000 val=0.9362 SV=0.050 (0.4s)
+  poly     C=0.001    train=0.9948 val=0.9292 SV=0.627 (6.6s)
+  poly     C=0.01     train=0.9984 val=0.9382 SV=0.296 (2.4s)
+  poly     C=0.1      train=0.9987 val=0.9378 SV=0.119 (0.9s)
+  poly     C=1        train=0.9997 val=0.9388 SV=0.061 (0.5s)
+  poly     C=10       train=1.0000 val=0.9384 SV=0.056 (0.4s)
+  poly     C=100      train=1.0000 val=0.9384 SV=0.056 (0.4s)
+  rbf      C=0.001    train=0.9975 val=0.9338 SV=1.000 (26.5s)
+  rbf      C=0.01     train=0.9980 val=0.9366 SV=0.624 (14.4s)
+  rbf      C=0.1      train=0.9986 val=0.9386 SV=0.245 (5.5s)
+  rbf      C=1        train=0.9993 val=0.9372 SV=0.103 (2.3s)
+  rbf      C=10       train=1.0000 val=0.9384 SV=0.080 (1.8s)
+  rbf      C=100      train=1.0000 val=0.9386 SV=0.079 (1.8s)
+  sigmoid  C=0.001    train=0.9942 val=0.9298 SV=1.000 (20.9s)
+  sigmoid  C=0.01     train=0.9979 val=0.9370 SV=0.673 (9.4s)
+  sigmoid  C=0.1      train=0.9982 val=0.9382 SV=0.291 (3.7s)
+  sigmoid  C=1        train=0.9981 val=0.9372 SV=0.106 (1.2s)
+  sigmoid  C=10       train=0.9966 val=0.9300 SV=0.048 (0.6s)
+  sigmoid  C=100      train=0.9968 val=0.9240 SV=0.041 (0.5s)
+[saved] results/q4/a_svm_sweep.csv
+[plot] results/q4/a_svm_sweep.png
+  selected on validation: kernel=linear C=0.001
+  FINAL SVM test accuracy = 0.9246  (fit on 20000 codes, 2s)
+[plot] results/q4/a_svm_confusion.png
+[saved] results/q4/a_results.json
+
+==============================================================================
+Q4(b)  the hardest class pairs for the selected SVM
+==============================================================================
+  cat/dog: err=0.070 |score|=2.582 sep/spread=1.589
+[plot] results/q4/b_pair_cat_dog.png
+  automobile/truck: err=0.022 |score|=2.744 sep/spread=2.093
+[plot] results/q4/b_pair_automobile_truck.png
+  bird/cat: err=0.021 |score|=2.627 sep/spread=1.913
+[plot] results/q4/b_pair_bird_cat.png
+[plot] results/q4/b_decision_values.png
+[saved] results/q4/b_hard_pairs.csv
+[saved] results/q4/b_results.json
+
+==============================================================================
+Q4(c)  clustering the same fixed representation
+==============================================================================
+  kmeans  k=5   sil=0.216 val ARI=0.490 NMI=0.676
+  kmeans  k=10  sil=0.364 val ARI=0.863 NMI=0.859
+  kmeans  k=15  sil=0.253 val ARI=0.723 NMI=0.797
+  kmeans  k=20  sil=0.169 val ARI=0.572 NMI=0.766
+  kmeans  k=30  sil=0.113 val ARI=0.443 NMI=0.717
+  kmeans  k=40  sil=0.097 val ARI=0.349 NMI=0.684
+  gmm     k=5   sil=0.211 val ARI=0.489 NMI=0.685
+  gmm     k=10  sil=0.362 val ARI=0.867 NMI=0.860
+  gmm     k=15  sil=0.212 val ARI=0.727 NMI=0.803
+  gmm     k=20  sil=0.157 val ARI=0.610 NMI=0.763
+  gmm     k=30  sil=0.090 val ARI=0.439 NMI=0.712
+  gmm     k=40  sil=0.074 val ARI=0.360 NMI=0.683
+  ward    k=5   sil=0.223 val ARI=0.490 NMI=0.681
+  ward    k=10  sil=0.362 val ARI=0.862 NMI=0.857
+  ward    k=15  sil=0.235 val ARI=0.730 NMI=0.802
+  ward    k=20  sil=0.128 val ARI=0.576 NMI=0.767
+  ward    k=30  sil=0.089 val ARI=0.449 NMI=0.721
+  ward    k=40  sil=0.074 val ARI=0.369 NMI=0.691
+[saved] results/q4/c_cluster_selection.csv
+  selected: gmm k=10 (validation ARI); purely unsupervised pick would be kmeans k=10
+  TEST ARI=0.8379  NMI=0.8314
+[plot] results/q4/c_contingency.png
+[saved] results/q4/c_svm_vs_cluster_pairs.csv
+  disagreement: cat/dog SVM err=0.070 but cluster overlap=0.184
+  disagreement: bird/cat SVM err=0.021 but cluster overlap=0.111
+  disagreement: bird/deer SVM err=0.017 but cluster overlap=0.082
+[plot] results/q4/c_svm_vs_cluster.png
+[saved] results/q4/c_results.json
+[saved] results/q4/q4_summary.json
+
+==============================================================================
+Q4 done -> results/q4/
+==============================================================================
+exit 0

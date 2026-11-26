@@ -1,0 +1,477 @@
+{
+  "sweep_rows": [
+    {
+      "kernel": "linear",
+      "C": 0.001,
+      "train_acc": 0.4496,
+      "val_acc": 0.3672,
+      "n_support_vectors": 9772,
+      "sv_fraction": 0.9772,
+      "train_minus_val": 0.0824,
+      "fit_seconds": 12.3
+    },
+    {
+      "kernel": "linear",
+      "C": 0.01,
+      "train_acc": 0.5024,
+      "val_acc": 0.375,
+      "n_support_vectors": 9273,
+      "sv_fraction": 0.9273,
+      "train_minus_val": 0.1274,
+      "fit_seconds": 11.4
+    },
+    {
+      "kernel": "linear",
+      "C": 0.1,
+      "train_acc": 0.5278,
+      "val_acc": 0.3708,
+      "n_support_vectors": 8925,
+      "sv_fraction": 0.8925,
+      "train_minus_val": 0.157,
+      "fit_seconds": 22.9
+    },
+    {
+      "kernel": "linear",
+      "C": 1.0,
+      "train_acc": 0.5368,
+      "val_acc": 0.3668,
+      "n_support_vectors": 8817,
+      "sv_fraction": 0.8817,
+      "train_minus_val": 0.17,
+      "fit_seconds": 119.1
+    },
+    {
+      "kernel": "linear",
+      "C": 10.0,
+      "train_acc": 0.5246,
+      "val_acc": 0.3606,
+      "n_support_vectors": 8831,
+      "sv_fraction": 0.8831,
+      "train_minus_val": 0.164,
+      "fit_seconds": 223.0
+    },
+    {
+      "kernel": "linear",
+      "C": 100.0,
+      "train_acc": 0.38,
+      "val_acc": 0.3022,
+      "n_support_vectors": 9900,
+      "sv_fraction": 0.99,
+      "train_minus_val": 0.0778,
+      "fit_seconds": 635.0
+    },
+    {
+      "kernel": "poly",
+      "C": 0.001,
+      "train_acc": 0.2179,
+      "val_acc": 0.1686,
+      "n_support_vectors": 10000,
+      "sv_fraction": 1.0,
+      "train_minus_val": 0.0493,
+      "fit_seconds": 15.9
+    },
+    {
+      "kernel": "poly",
+      "C": 0.01,
+      "train_acc": 0.3535,
+      "val_acc": 0.2636,
+      "n_support_vectors": 9996,
+      "sv_fraction": 0.9996,
+      "train_minus_val": 0.0899,
+      "fit_seconds": 15.3
+    },
+    {
+      "kernel": "poly",
+      "C": 0.1,
+      "train_acc": 0.7103,
+      "val_acc": 0.4196,
+      "n_support_vectors": 9774,
+      "sv_fraction": 0.9774,
+      "train_minus_val": 0.2907,
+      "fit_seconds": 13.3
+    },
+    {
+      "kernel": "poly",
+      "C": 1.0,
+      "train_acc": 0.9174,
+      "val_acc": 0.4406,
+      "n_support_vectors": 9495,
+      "sv_fraction": 0.9495,
+      "train_minus_val": 0.4768,
+      "fit_seconds": 12.7
+    },
+    {
+      "kernel": "poly",
+      "C": 10.0,
+      "train_acc": 0.9895,
+      "val_acc": 0.4114,
+      "n_support_vectors": 9319,
+      "sv_fraction": 0.9319,
+      "train_minus_val": 0.5781,
+      "fit_seconds": 13.6
+    },
+    {
+      "kernel": "poly",
+      "C": 100.0,
+      "train_acc": 0.9997,
+      "val_acc": 0.391,
+      "n_support_vectors": 9269,
+      "sv_fraction": 0.9269,
+      "train_minus_val": 0.6087,
+      "fit_seconds": 13.5
+    },
+    {
+      "kernel": "rbf",
+      "C": 0.001,
+      "train_acc": 0.2648,
+      "val_acc": 0.2314,
+      "n_support_vectors": 10000,
+      "sv_fraction": 1.0,
+      "train_minus_val": 0.0334,
+      "fit_seconds": 26.2
+    },
+    {
+      "kernel": "rbf",
+      "C": 0.01,
+      "train_acc": 0.2657,
+      "val_acc": 0.2316,
+      "n_support_vectors": 10000,
+      "sv_fraction": 1.0,
+      "train_minus_val": 0.0341,
+      "fit_seconds": 26.2
+    },
+    {
+      "kernel": "rbf",
+      "C": 0.1,
+      "train_acc": 0.3721,
+      "val_acc": 0.2992,
+      "n_support_vectors": 9992,
+      "sv_fraction": 0.9992,
+      "train_minus_val": 0.0729,
+      "fit_seconds": 24.9
+    },
+    {
+      "kernel": "rbf",
+      "C": 1.0,
+      "train_acc": 0.7969,
+      "val_acc": 0.434,
+      "n_support_vectors": 9809,
+      "sv_fraction": 0.9809,
+      "train_minus_val": 0.3629,
+      "fit_seconds": 23.4
+    },
+    {
+      "kernel": "rbf",
+      "C": 10.0,
+      "train_acc": 0.9766,
+      "val_acc": 0.4316,
+      "n_support_vectors": 9787,
+      "sv_fraction": 0.9787,
+      "train_minus_val": 0.545,
+      "fit_seconds": 25.4
+    },
+    {
+      "kernel": "rbf",
+      "C": 100.0,
+      "train_acc": 0.9989,
+      "val_acc": 0.419,
+      "n_support_vectors": 9757,
+      "sv_fraction": 0.9757,
+      "train_minus_val": 0.5799,
+      "fit_seconds": 25.6
+    },
+    {
+      "kernel": "sigmoid",
+      "C": 0.001,
+      "train_acc": 0.2546,
+      "val_acc": 0.233,
+      "n_support_vectors": 10000,
+      "sv_fraction": 1.0,
+      "train_minus_val": 0.0216,
+      "fit_seconds": 19.9
+    },
+    {
+      "kernel": "sigmoid",
+      "C": 0.01,
+      "train_acc": 0.2544,
+      "val_acc": 0.2328,
+      "n_support_vectors": 10000,
+      "sv_fraction": 1.0,
+      "train_minus_val": 0.0216,
+      "fit_seconds": 19.6
+    },
+    {
+      "kernel": "sigmoid",
+      "C": 0.1,
+      "train_acc": 0.3973,
+      "val_acc": 0.3552,
+      "n_support_vectors": 9916,
+      "sv_fraction": 0.9916,
+      "train_minus_val": 0.0421,
+      "fit_seconds": 17.6
+    },
+    {
+      "kernel": "sigmoid",
+      "C": 1.0,
+      "train_acc": 0.3599,
+      "val_acc": 0.362,
+      "n_support_vectors": 9451,
+      "sv_fraction": 0.9451,
+      "train_minus_val": -0.0021,
+      "fit_seconds": 14.8
+    },
+    {
+      "kernel": "sigmoid",
+      "C": 10.0,
+      "train_acc": 0.285,
+      "val_acc": 0.3322,
+      "n_support_vectors": 8582,
+      "sv_fraction": 0.8582,
+      "train_minus_val": -0.0472,
+      "fit_seconds": 12.7
+    },
+    {
+      "kernel": "sigmoid",
+      "C": 100.0,
+      "train_acc": 0.2935,
+      "val_acc": 0.3206,
+      "n_support_vectors": 8130,
+      "sv_fraction": 0.813,
+      "train_minus_val": -0.0271,
+      "fit_seconds": 11.8
+    }
+  ],
+  "sweep_train_n": 10000,
+  "selected": {
+    "kernel": "poly",
+    "C": 1.0,
+    "val_acc": 0.4406,
+    "sv_fraction": 0.9495
+  },
+  "final": {
+    "train_n": 20000,
+    "test_acc": 0.4881,
+    "n_support_vectors": 18351,
+    "sv_fraction": 0.9175,
+    "per_class_test_accuracy": [
+      0.5509999990463257,
+      0.5849999785423279,
+      0.3630000054836273,
+      0.34599998593330383,
+      0.5019999742507935,
+      0.35100001096725464,
+      0.5379999876022339,
+      0.5139999985694885,
+      0.6240000128746033,
+      0.5070000290870667
+    ]
+  },
+  "confusion": [
+    [
+      551,
+      51,
+      69,
+      33,
+      35,
+      20,
+      24,
+      14,
+      146,
+      57
+    ],
+    [
+      53,
+      585,
+      25,
+      26,
+      18,
+      17,
+      28,
+      17,
+      71,
+      160
+    ],
+    [
+      85,
+      28,
+      363,
+      83,
+      172,
+      70,
+      108,
+      40,
+      28,
+      23
+    ],
+    [
+      26,
+      54,
+      99,
+      346,
+      104,
+      154,
+      110,
+      40,
+      23,
+      44
+    ],
+    [
+      37,
+      13,
+      147,
+      68,
+      502,
+      51,
+      101,
+      50,
+      17,
+      14
+    ],
+    [
+      23,
+      24,
+      119,
+      200,
+      103,
+      351,
+      68,
+      70,
+      19,
+      23
+    ],
+    [
+      13,
+      23,
+      95,
+      79,
+      130,
+      55,
+      538,
+      23,
+      21,
+      23
+    ],
+    [
+      40,
+      26,
+      73,
+      65,
+      106,
+      80,
+      25,
+      514,
+      14,
+      57
+    ],
+    [
+      137,
+      67,
+      39,
+      28,
+      17,
+      12,
+      16,
+      8,
+      624,
+      52
+    ],
+    [
+      60,
+      199,
+      25,
+      28,
+      17,
+      24,
+      31,
+      33,
+      76,
+      507
+    ]
+  ],
+  "underfit_overfit_reading": {
+    "lowest_C": {
+      "linear": {
+        "kernel": "linear",
+        "C": 0.001,
+        "train_acc": 0.4496,
+        "val_acc": 0.3672,
+        "n_support_vectors": 9772,
+        "sv_fraction": 0.9772,
+        "train_minus_val": 0.0824,
+        "fit_seconds": 12.3
+      },
+      "poly": {
+        "kernel": "poly",
+        "C": 0.001,
+        "train_acc": 0.2179,
+        "val_acc": 0.1686,
+        "n_support_vectors": 10000,
+        "sv_fraction": 1.0,
+        "train_minus_val": 0.0493,
+        "fit_seconds": 15.9
+      },
+      "rbf": {
+        "kernel": "rbf",
+        "C": 0.001,
+        "train_acc": 0.2648,
+        "val_acc": 0.2314,
+        "n_support_vectors": 10000,
+        "sv_fraction": 1.0,
+        "train_minus_val": 0.0334,
+        "fit_seconds": 26.2
+      },
+      "sigmoid": {
+        "kernel": "sigmoid",
+        "C": 0.001,
+        "train_acc": 0.2546,
+        "val_acc": 0.233,
+        "n_support_vectors": 10000,
+        "sv_fraction": 1.0,
+        "train_minus_val": 0.0216,
+        "fit_seconds": 19.9
+      }
+    },
+    "highest_C": {
+      "linear": {
+        "kernel": "linear",
+        "C": 100.0,
+        "train_acc": 0.38,
+        "val_acc": 0.3022,
+        "n_support_vectors": 9900,
+        "sv_fraction": 0.99,
+        "train_minus_val": 0.0778,
+        "fit_seconds": 635.0
+      },
+      "poly": {
+        "kernel": "poly",
+        "C": 100.0,
+        "train_acc": 0.9997,
+        "val_acc": 0.391,
+        "n_support_vectors": 9269,
+        "sv_fraction": 0.9269,
+        "train_minus_val": 0.6087,
+        "fit_seconds": 13.5
+      },
+      "rbf": {
+        "kernel": "rbf",
+        "C": 100.0,
+        "train_acc": 0.9989,
+        "val_acc": 0.419,
+        "n_support_vectors": 9757,
+        "sv_fraction": 0.9757,
+        "train_minus_val": 0.5799,
+        "fit_seconds": 25.6
+      },
+      "sigmoid": {
+        "kernel": "sigmoid",
+        "C": 100.0,
+        "train_acc": 0.2935,
+        "val_acc": 0.3206,
+        "n_support_vectors": 8130,
+        "sv_fraction": 0.813,
+        "train_minus_val": -0.0271,
+        "fit_seconds": 11.8
+      }
+    }
+  }
+}

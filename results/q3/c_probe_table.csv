@@ -1,0 +1,7 @@
+representation,dim,test_recon_mse_clean_input,test_psnr_db,probe_val_acc,probe_test_acc,trained_on
+AE latent 16,16,0.016157,17.916,0.321,0.334,clean->clean
+AE latent 64,64,0.007015,21.54,0.3644,0.3799,clean->clean
+AE latent 256,256,0.002537,25.956,0.4006,0.4082,clean->clean
+DAE latent 256,256,0.00411,23.862,0.433,0.437,masked->clean
+"CNN penultimate (supervised, Q1a)",256,,,0.936,0.9228,clean images + labels (supervised)
+raw pixels (3072-d),3072,0.0,inf,0.3984,0.399,-

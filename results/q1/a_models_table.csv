@@ -1,0 +1,8 @@
+model,variant,hidden,params,lr,train_acc,best_val_acc,test_acc
+MLP,clean pixels,96-48,300442,0.1,0.562,0.5906,0.5833
+MLP,clean pixels,353-176,1149901,0.1,0.6373,0.6366,0.638
+MLP,clean pixels,1101-550,3998285,0.1,0.6825,0.6648,0.6626
+MLP,clean pixels,3360-1680,15998650,0.1,0.7073,0.6752,0.6729
+MLP,permuted pixels,353-176,1149901,0.1,0.6374,0.6372,0.6359
+CNN,clean pixels,width 64,1148874,0.1,0.994,0.9374,0.9249
+CNN,permuted pixels,width 64,1148874,0.1,0.6984,0.6684,0.6654

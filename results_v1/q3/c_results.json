@@ -1,0 +1,52 @@
+{
+  "rows": [
+    {
+      "representation": "AE latent 16",
+      "dim": 16,
+      "test_recon_mse_clean_input": 0.016401,
+      "test_psnr_db": 17.851,
+      "probe_val_acc": 0.3316,
+      "probe_test_acc": 0.3385,
+      "trained_on": "clean->clean"
+    },
+    {
+      "representation": "AE latent 64",
+      "dim": 64,
+      "test_recon_mse_clean_input": 0.007446,
+      "test_psnr_db": 21.281,
+      "probe_val_acc": 0.3596,
+      "probe_test_acc": 0.3702,
+      "trained_on": "clean->clean"
+    },
+    {
+      "representation": "AE latent 256",
+      "dim": 256,
+      "test_recon_mse_clean_input": 0.002248,
+      "test_psnr_db": 26.483,
+      "probe_val_acc": 0.396,
+      "probe_test_acc": 0.4009,
+      "trained_on": "clean->clean"
+    },
+    {
+      "representation": "DAE latent 256",
+      "dim": 256,
+      "test_recon_mse_clean_input": 0.004648,
+      "test_psnr_db": 23.328,
+      "probe_val_acc": 0.4154,
+      "probe_test_acc": 0.4135,
+      "trained_on": "corrupted->clean"
+    },
+    {
+      "representation": "raw pixels (3072-d)",
+      "dim": 3072,
+      "test_recon_mse_clean_input": 0.0,
+      "test_psnr_db": Infinity,
+      "probe_val_acc": 0.3984,
+      "probe_test_acc": 0.399,
+      "trained_on": "-"
+    }
+  ],
+  "spearman_rho_between_minus_mse_and_probe_acc_over_AEs": 1.0,
+  "representation_exported_for_q4": "DAE latent 256",
+  "selected_by": "highest linear-probe validation accuracy among the learned codes"
+}

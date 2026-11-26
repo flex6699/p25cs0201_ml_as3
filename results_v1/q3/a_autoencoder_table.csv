@@ -1,0 +1,4 @@
+model,bottleneck,compression_vs_3072_pixels,params,val_mse,val_psnr_db
+ae_latent16,16,192.0,326963,0.016318,17.873
+ae_latent64,64,48.0,523619,0.007395,21.31
+ae_latent256,256,12.0,1310243,0.002235,26.507

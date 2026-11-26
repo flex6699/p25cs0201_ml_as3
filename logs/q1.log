@@ -1,0 +1,122 @@
+[device] cuda (NVIDIA RTX A6000)
+[data] train=45000 val=5000 test=10000  mean=(0.4913, 0.4822, 0.4467) std=(0.247, 0.2435, 0.2617)
+
+==============================================================================
+Q1(a)  capacity ladder vs. destroyed spatial structure
+==============================================================================
+[ckpt] loaded results/shared/mlp_0p30M.pt
+  mlp_0p30M: params=300.4k val=0.5906 test=0.5833
+[ckpt] loaded results/shared/mlp_matched_clean.pt
+  mlp_matched_clean: params=1.15M val=0.6366 test=0.6380
+[ckpt] loaded results/shared/mlp_4p00M.pt
+  mlp_4p00M: params=4.00M val=0.6648 test=0.6626
+[ckpt] loaded results/shared/mlp_16p00M.pt
+  mlp_16p00M: params=16.00M val=0.6752 test=0.6729
+[ckpt] loaded results/shared/mlp_matched_clean.pt
+  mlp_matched_clean: val=0.6366 test=0.6380
+[ckpt] loaded results/shared/mlp_matched_perm.pt
+  mlp_matched_perm: val=0.6372 test=0.6359
+[ckpt] loaded results/shared/cnn_matched_clean.pt
+  cnn_matched_clean: val=0.9374 test=0.9249
+[ckpt] loaded results/shared/cnn_matched_perm.pt
+  cnn_matched_perm: val=0.6684 test=0.6654
+[saved] results/q1/a_models_table.csv
+[plot] results/q1/a_capacity_curves.png
+[plot] results/q1/a_permutation_curves.png
+[saved] results/q1/a_results.json
+
+==============================================================================
+Q1(b)  memorisation of random labels
+==============================================================================
+  corrupted 22500/45000 training labels (50%)
+  MLP capacity: 16.00M parameters for 45000 training examples (356 parameters per example)
+  [mlp_labelnoise] ep   2/80  loss 2.435  tr 0.1800  val 0.2562 acc_noisy_assigned=0.0965 acc_noisy_true=0.2434 acc_clean_train=0.2729  (6.4s)
+  [mlp_labelnoise] ep   4/80  loss 2.173  tr 0.2488  val 0.3358 acc_noisy_assigned=0.1053 acc_noisy_true=0.3298 acc_clean_train=0.4124  (6.5s)
+  [mlp_labelnoise] ep   6/80  loss 2.074  tr 0.2882  val 0.3752 acc_noisy_assigned=0.1360 acc_noisy_true=0.3527 acc_clean_train=0.5019  (6.7s)
+  [mlp_labelnoise] ep   8/80  loss 1.964  tr 0.3292  val 0.3784 acc_noisy_assigned=0.1988 acc_noisy_true=0.3275 acc_clean_train=0.5757  (6.5s)
+  [mlp_labelnoise] ep  10/80  loss 1.823  tr 0.3819  val 0.3592 acc_noisy_assigned=0.2741 acc_noisy_true=0.2835 acc_clean_train=0.6219  (6.9s)
+  [mlp_labelnoise] ep  12/80  loss 1.650  tr 0.4440  val 0.3392 acc_noisy_assigned=0.3652 acc_noisy_true=0.2293 acc_clean_train=0.6692  (7.0s)
+  [mlp_labelnoise] ep  14/80  loss 1.455  tr 0.5113  val 0.3466 acc_noisy_assigned=0.4520 acc_noisy_true=0.2142 acc_clean_train=0.7364  (6.7s)
+  [mlp_labelnoise] ep  16/80  loss 1.235  tr 0.5868  val 0.3114 acc_noisy_assigned=0.5838 acc_noisy_true=0.1432 acc_clean_train=0.7757  (6.9s)
+  [mlp_labelnoise] ep  18/80  loss 1.026  tr 0.6563  val 0.3072 acc_noisy_assigned=0.6425 acc_noisy_true=0.1333 acc_clean_train=0.8086  (7.0s)
+  [mlp_labelnoise] ep  20/80  loss 0.813  tr 0.7302  val 0.2772 acc_noisy_assigned=0.7490 acc_noisy_true=0.0797 acc_clean_train=0.8486  (6.8s)
+  [mlp_labelnoise] ep  22/80  loss 0.644  tr 0.7884  val 0.2974 acc_noisy_assigned=0.7779 acc_noisy_true=0.0809 acc_clean_train=0.8721  (6.7s)
+  [mlp_labelnoise] ep  24/80  loss 0.482  tr 0.8421  val 0.2912 acc_noisy_assigned=0.8405 acc_noisy_true=0.0552 acc_clean_train=0.9040  (6.6s)
+  [mlp_labelnoise] ep  26/80  loss 0.359  tr 0.8832  val 0.2804 acc_noisy_assigned=0.8979 acc_noisy_true=0.0300 acc_clean_train=0.9295  (6.5s)
+  [mlp_labelnoise] ep  28/80  loss 0.265  tr 0.9148  val 0.3136 acc_noisy_assigned=0.9261 acc_noisy_true=0.0314 acc_clean_train=0.9612  (6.6s)
+  [mlp_labelnoise] ep  30/80  loss 0.183  tr 0.9444  val 0.2948 acc_noisy_assigned=0.9477 acc_noisy_true=0.0209 acc_clean_train=0.9704  (6.6s)
+  [mlp_labelnoise] ep  32/80  loss 0.122  tr 0.9635  val 0.2880 acc_noisy_assigned=0.9726 acc_noisy_true=0.0085 acc_clean_train=0.9821  (6.9s)
+  [mlp_labelnoise] ep  34/80  loss 0.069  tr 0.9820  val 0.3024 acc_noisy_assigned=0.9876 acc_noisy_true=0.0050 acc_clean_train=0.9932  (6.7s)
+  [mlp_labelnoise] ep  36/80  loss 0.042  tr 0.9900  val 0.3074 acc_noisy_assigned=0.9941 acc_noisy_true=0.0025 acc_clean_train=0.9973  (6.7s)
+  [mlp_labelnoise] ep  38/80  loss 0.021  tr 0.9961  val 0.3000 acc_noisy_assigned=0.9982 acc_noisy_true=0.0004 acc_clean_train=0.9984  (6.9s)
+  [mlp_labelnoise] ep  40/80  loss 0.012  tr 0.9982  val 0.3196 acc_noisy_assigned=0.9989 acc_noisy_true=0.0007 acc_clean_train=0.9997  (6.9s)
+  [mlp_labelnoise] ep  42/80  loss 0.006  tr 0.9994  val 0.3246 acc_noisy_assigned=1.0000 acc_noisy_true=0.0000 acc_clean_train=0.9999  (7.1s)
+  [mlp_labelnoise] ep  44/80  loss 0.004  tr 0.9998  val 0.3196 acc_noisy_assigned=0.9999 acc_noisy_true=0.0000 acc_clean_train=0.9999  (6.8s)
+  [mlp_labelnoise] ep  46/80  loss 0.003  tr 0.9998  val 0.3198 acc_noisy_assigned=1.0000 acc_noisy_true=0.0000 acc_clean_train=0.9999  (6.7s)
+  [mlp_labelnoise] ep  48/80  loss 0.002  tr 0.9999  val 0.3204 acc_noisy_assigned=1.0000 acc_noisy_true=0.0000 acc_clean_train=1.0000  (6.7s)
+  [mlp_labelnoise] ep  50/80  loss 0.002  tr 0.9999  val 0.3168 acc_noisy_assigned=1.0000 acc_noisy_true=0.0000 acc_clean_train=1.0000  (6.9s)
+  [mlp_labelnoise] ep  52/80  loss 0.002  tr 1.0000  val 0.3182 acc_noisy_assigned=1.0000 acc_noisy_true=0.0000 acc_clean_train=1.0000  (6.8s)
+  [mlp_labelnoise] ep  54/80  loss 0.002  tr 1.0000  val 0.3212 acc_noisy_assigned=1.0000 acc_noisy_true=0.0000 acc_clean_train=1.0000  (6.7s)
+  [mlp_labelnoise] ep  56/80  loss 0.001  tr 1.0000  val 0.3194 acc_noisy_assigned=1.0000 acc_noisy_true=0.0000 acc_clean_train=1.0000  (6.6s)
+  [mlp_labelnoise] ep  58/80  loss 0.001  tr 1.0000  val 0.3232 acc_noisy_assigned=1.0000 acc_noisy_true=0.0000 acc_clean_train=1.0000  (6.8s)
+  [mlp_labelnoise] ep  60/80  loss 0.001  tr 1.0000  val 0.3220 acc_noisy_assigned=1.0000 acc_noisy_true=0.0000 acc_clean_train=1.0000  (6.5s)
+  [mlp_labelnoise] ep  62/80  loss 0.001  tr 1.0000  val 0.3236 acc_noisy_assigned=1.0000 acc_noisy_true=0.0000 acc_clean_train=1.0000  (6.5s)
+  [mlp_labelnoise] ep  64/80  loss 0.001  tr 1.0000  val 0.3170 acc_noisy_assigned=1.0000 acc_noisy_true=0.0000 acc_clean_train=1.0000  (6.8s)
+  [mlp_labelnoise] ep  66/80  loss 0.001  tr 1.0000  val 0.3226 acc_noisy_assigned=1.0000 acc_noisy_true=0.0000 acc_clean_train=1.0000  (6.6s)
+  [mlp_labelnoise] ep  68/80  loss 0.001  tr 1.0000  val 0.3194 acc_noisy_assigned=1.0000 acc_noisy_true=0.0000 acc_clean_train=1.0000  (6.3s)
+  [mlp_labelnoise] ep  70/80  loss 0.001  tr 1.0000  val 0.3194 acc_noisy_assigned=1.0000 acc_noisy_true=0.0000 acc_clean_train=1.0000  (6.7s)
+  [mlp_labelnoise] ep  72/80  loss 0.001  tr 1.0000  val 0.3174 acc_noisy_assigned=1.0000 acc_noisy_true=0.0000 acc_clean_train=1.0000  (6.6s)
+  [mlp_labelnoise] ep  74/80  loss 0.001  tr 1.0000  val 0.3208 acc_noisy_assigned=1.0000 acc_noisy_true=0.0000 acc_clean_train=1.0000  (6.5s)
+  [mlp_labelnoise] ep  76/80  loss 0.001  tr 1.0000  val 0.3198 acc_noisy_assigned=1.0000 acc_noisy_true=0.0000 acc_clean_train=1.0000  (6.5s)
+  [mlp_labelnoise] ep  78/80  loss 0.001  tr 1.0000  val 0.3216 acc_noisy_assigned=1.0000 acc_noisy_true=0.0000 acc_clean_train=1.0000  (6.6s)
+  [mlp_labelnoise] ep  80/80  loss 0.001  tr 1.0000  val 0.3210 acc_noisy_assigned=1.0000 acc_noisy_true=0.0000 acc_clean_train=1.0000  (6.5s)
+[saved] results/q1/b_labelnoise_history.csv
+
+==============================================================================
+Q1(b)  control: 100% random labels (capacity check)
+==============================================================================
+  [mlp_randomlabels] ep   5/80  loss 2.315  tr 0.1323  val 0.0652  (6.6s)
+  [mlp_randomlabels] ep  10/80  loss 2.131  tr 0.2248  val 0.0464  (6.4s)
+  [mlp_randomlabels] ep  15/80  loss 1.747  tr 0.3829  val 0.0616  (6.5s)
+  [mlp_randomlabels] ep  20/80  loss 1.196  tr 0.5891  val 0.0566  (6.5s)
+  [mlp_randomlabels] ep  25/80  loss 0.672  tr 0.7736  val 0.0610  (6.4s)
+  [mlp_randomlabels] ep  30/80  loss 0.323  tr 0.8967  val 0.0528  (6.4s)
+  [mlp_randomlabels] ep  35/80  loss 0.113  tr 0.9688  val 0.0570  (6.5s)
+  [mlp_randomlabels] ep  40/80  loss 0.028  tr 0.9949  val 0.0562  (7.1s)
+  [mlp_randomlabels] ep  45/80  loss 0.008  tr 0.9992  val 0.0562  (5.8s)
+  [mlp_randomlabels] ep  50/80  loss 0.004  tr 0.9999  val 0.0570  (6.8s)
+  [mlp_randomlabels] ep  55/80  loss 0.002  tr 1.0000  val 0.0560  (6.2s)
+  [mlp_randomlabels] ep  60/80  loss 0.002  tr 1.0000  val 0.0566  (6.4s)
+  [mlp_randomlabels] ep  65/80  loss 0.002  tr 1.0000  val 0.0578  (6.8s)
+  [mlp_randomlabels] ep  70/80  loss 0.002  tr 1.0000  val 0.0540  (6.0s)
+  [mlp_randomlabels] ep  75/80  loss 0.001  tr 1.0000  val 0.0554  (6.7s)
+  [mlp_randomlabels] ep  80/80  loss 0.002  tr 1.0000  val 0.0556  (6.4s)
+[saved] results/q1/b_randomlabel_history.csv
+{
+  "n_params": 15998650,
+  "params_per_training_example": 355.5,
+  "label_noise_fraction": 0.5,
+  "epochs": 80,
+  "peak_val_acc": 0.3874,
+  "peak_val_epoch": 9,
+  "val_acc_final": 0.321,
+  "val_drop_after_peak": 0.06640000000000001,
+  "memorisation_onset_epoch_2x_chance": 9,
+  "memorisation_epoch_50pct": 15,
+  "noisy_assigned_acc_final": 1.0,
+  "noisy_true_acc_final": 0.0,
+  "clean_train_acc_final": 1.0,
+  "clean_train_acc_at_peak_val": 0.6063555555555555,
+  "memorisation_at_peak_val": 0.23026666666666668,
+  "random_label_control_final_train_acc": 1.0,
+  "random_label_control_final_val_acc": 0.0556,
+  "conclusion_template": "Useful structure is learned first if peak validation accuracy occurs while accuracy on the corrupted labels is still near chance."
+}
+[saved] results/q1/b_memorisation_summary.json
+[plot] results/q1/b_memorisation.png
+[saved] results/q1/q1_summary.json
+
+==============================================================================
+Q1 done -> results/q1/
+==============================================================================
+exit 0

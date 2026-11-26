@@ -1,0 +1,117 @@
+{
+  "mode": "full",
+  "seed": 250201,
+  "results": {
+    "a": {
+      "rows": [
+        {
+          "model": "ae_latent16",
+          "bottleneck": 16,
+          "compression_vs_3072_pixels": 192.0,
+          "params": 326963,
+          "val_mse": 0.016318,
+          "val_psnr_db": 17.873
+        },
+        {
+          "model": "ae_latent64",
+          "bottleneck": 64,
+          "compression_vs_3072_pixels": 48.0,
+          "params": 523619,
+          "val_mse": 0.007395,
+          "val_psnr_db": 21.31
+        },
+        {
+          "model": "ae_latent256",
+          "bottleneck": 256,
+          "compression_vs_3072_pixels": 12.0,
+          "params": 1310243,
+          "val_mse": 0.002235,
+          "val_psnr_db": 26.507,
+          "test_mse": 0.002248,
+          "test_psnr_db": 26.483
+        }
+      ],
+      "selected_latent": 256,
+      "selection_rule": "lowest validation reconstruction MSE",
+      "selected_test_mse": 0.0022475317398707073,
+      "selected_test_psnr_db": 26.482941664007974,
+      "note": "Reconstruction error alone always prefers the widest bottleneck; part (c) checks whether that is also the best code for classification."
+    },
+    "b": {
+      "corruption": {
+        "type": "additive Gaussian noise",
+        "sigma": 0.25,
+        "applied_to": "test and validation sets with a fixed seed, resampled every batch during training",
+        "why": "degrades high-frequency detail but preserves global shape and colour, so reconstruction can plausibly help"
+      },
+      "classifier": {
+        "name": "cnn_matched_clean (introduced in Q2a)",
+        "params": 1148874,
+        "frozen": true
+      },
+      "accuracy": {
+        "clean images": 0.9249,
+        "corrupted images (sigma=0.25)": 0.1055,
+        "clean-AE reconstruction of corrupted": 0.3098,
+        "denoising-AE reconstruction of corrupted": 0.3643,
+        "clean-AE reconstruction of clean": 0.5574,
+        "denoising-AE reconstruction of clean": 0.3873
+      },
+      "accuracy_recovered_fraction": 0.3158,
+      "clean_ae_baseline_recovered_fraction": 0.2493,
+      "autoencoder_cost_on_clean_images": 0.5376
+    },
+    "c": {
+      "rows": [
+        {
+          "representation": "AE latent 16",
+          "dim": 16,
+          "test_recon_mse_clean_input": 0.016401,
+          "test_psnr_db": 17.851,
+          "probe_val_acc": 0.3316,
+          "probe_test_acc": 0.3385,
+          "trained_on": "clean->clean"
+        },
+        {
+          "representation": "AE latent 64",
+          "dim": 64,
+          "test_recon_mse_clean_input": 0.007446,
+          "test_psnr_db": 21.281,
+          "probe_val_acc": 0.3596,
+          "probe_test_acc": 0.3702,
+          "trained_on": "clean->clean"
+        },
+        {
+          "representation": "AE latent 256",
+          "dim": 256,
+          "test_recon_mse_clean_input": 0.002248,
+          "test_psnr_db": 26.483,
+          "probe_val_acc": 0.396,
+          "probe_test_acc": 0.4009,
+          "trained_on": "clean->clean"
+        },
+        {
+          "representation": "DAE latent 256",
+          "dim": 256,
+          "test_recon_mse_clean_input": 0.004648,
+          "test_psnr_db": 23.328,
+          "probe_val_acc": 0.4154,
+          "probe_test_acc": 0.4135,
+          "trained_on": "corrupted->clean"
+        },
+        {
+          "representation": "raw pixels (3072-d)",
+          "dim": 3072,
+          "test_recon_mse_clean_input": 0.0,
+          "test_psnr_db": Infinity,
+          "probe_val_acc": 0.3984,
+          "probe_test_acc": 0.399,
+          "trained_on": "-"
+        }
+      ],
+      "spearman_rho_between_minus_mse_and_probe_acc_over_AEs": 1.0,
+      "representation_exported_for_q4": "DAE latent 256",
+      "selected_by": "highest linear-probe validation accuracy among the learned codes"
+    }
+  }
+}

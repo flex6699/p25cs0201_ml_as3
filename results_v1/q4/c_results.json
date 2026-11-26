@@ -1,0 +1,375 @@
+{
+  "selection_rows": [
+    {
+      "method": "kmeans",
+      "k": 5,
+      "silhouette_train": -0.0044,
+      "val_ari": 0.0399,
+      "val_nmi": 0.0744,
+      "seconds": 2.3
+    },
+    {
+      "method": "kmeans",
+      "k": 10,
+      "silhouette_train": -0.0447,
+      "val_ari": 0.0525,
+      "val_nmi": 0.0984,
+      "seconds": 3.7
+    },
+    {
+      "method": "kmeans",
+      "k": 15,
+      "silhouette_train": -0.0486,
+      "val_ari": 0.0426,
+      "val_nmi": 0.0948,
+      "seconds": 4.5
+    },
+    {
+      "method": "kmeans",
+      "k": 20,
+      "silhouette_train": -0.0603,
+      "val_ari": 0.0471,
+      "val_nmi": 0.1019,
+      "seconds": 5.1
+    },
+    {
+      "method": "kmeans",
+      "k": 30,
+      "silhouette_train": -0.0887,
+      "val_ari": 0.0448,
+      "val_nmi": 0.1095,
+      "seconds": 7.7
+    },
+    {
+      "method": "kmeans",
+      "k": 40,
+      "silhouette_train": -0.0892,
+      "val_ari": 0.0402,
+      "val_nmi": 0.1082,
+      "seconds": 10.6
+    },
+    {
+      "method": "gmm",
+      "k": 5,
+      "silhouette_train": -0.1681,
+      "val_ari": 0.0261,
+      "val_nmi": 0.0663,
+      "seconds": 149.9
+    },
+    {
+      "method": "gmm",
+      "k": 10,
+      "silhouette_train": -0.2255,
+      "val_ari": 0.0225,
+      "val_nmi": 0.0647,
+      "seconds": 370.5
+    },
+    {
+      "method": "gmm",
+      "k": 15,
+      "silhouette_train": -0.2312,
+      "val_ari": 0.023,
+      "val_nmi": 0.0651,
+      "seconds": 303.6
+    },
+    {
+      "method": "gmm",
+      "k": 20,
+      "silhouette_train": -0.2377,
+      "val_ari": 0.0242,
+      "val_nmi": 0.0727,
+      "seconds": 467.2
+    },
+    {
+      "method": "gmm",
+      "k": 30,
+      "silhouette_train": -0.2399,
+      "val_ari": 0.0241,
+      "val_nmi": 0.0877,
+      "seconds": 485.2
+    },
+    {
+      "method": "gmm",
+      "k": 40,
+      "silhouette_train": -0.2403,
+      "val_ari": 0.0276,
+      "val_nmi": 0.1004,
+      "seconds": 608.9
+    },
+    {
+      "method": "ward",
+      "k": 5,
+      "silhouette_train": 0.1326,
+      "val_ari": 0.0016,
+      "val_nmi": 0.0196,
+      "seconds": 5.8
+    },
+    {
+      "method": "ward",
+      "k": 10,
+      "silhouette_train": 0.0701,
+      "val_ari": 0.0253,
+      "val_nmi": 0.065,
+      "seconds": 6.0
+    },
+    {
+      "method": "ward",
+      "k": 15,
+      "silhouette_train": -0.1299,
+      "val_ari": 0.046,
+      "val_nmi": 0.0998,
+      "seconds": 5.8
+    },
+    {
+      "method": "ward",
+      "k": 20,
+      "silhouette_train": -0.1277,
+      "val_ari": 0.0465,
+      "val_nmi": 0.1018,
+      "seconds": 5.8
+    },
+    {
+      "method": "ward",
+      "k": 30,
+      "silhouette_train": -0.1166,
+      "val_ari": 0.0502,
+      "val_nmi": 0.1101,
+      "seconds": 5.9
+    },
+    {
+      "method": "ward",
+      "k": 40,
+      "silhouette_train": -0.1075,
+      "val_ari": 0.043,
+      "val_nmi": 0.1111,
+      "seconds": 5.8
+    }
+  ],
+  "selected": {
+    "method": "kmeans",
+    "k": 10,
+    "silhouette_train": -0.0447,
+    "val_ari": 0.0525,
+    "val_nmi": 0.0984,
+    "seconds": 3.7
+  },
+  "unsupervised_only_pick": {
+    "method": "ward",
+    "k": 5,
+    "silhouette_train": 0.1326,
+    "val_ari": 0.0016,
+    "val_nmi": 0.0196,
+    "seconds": 5.8
+  },
+  "fit_n": 45000,
+  "test_ari": 0.05377920714152434,
+  "test_nmi": 0.101563084547218,
+  "test_cluster_accuracy_majority_mapping": 0.2332,
+  "contingency": [
+    [
+      229,
+      65,
+      461,
+      22,
+      20,
+      71,
+      9,
+      32,
+      66,
+      25
+    ],
+    [
+      174,
+      61,
+      62,
+      33,
+      82,
+      363,
+      20,
+      52,
+      120,
+      33
+    ],
+    [
+      401,
+      16,
+      136,
+      11,
+      68,
+      33,
+      13,
+      277,
+      35,
+      10
+    ],
+    [
+      465,
+      10,
+      69,
+      30,
+      178,
+      86,
+      17,
+      73,
+      60,
+      12
+    ],
+    [
+      414,
+      1,
+      84,
+      4,
+      70,
+      52,
+      21,
+      312,
+      35,
+      7
+    ],
+    [
+      379,
+      1,
+      69,
+      16,
+      246,
+      68,
+      16,
+      146,
+      44,
+      15
+    ],
+    [
+      452,
+      9,
+      43,
+      19,
+      112,
+      67,
+      23,
+      239,
+      14,
+      22
+    ],
+    [
+      273,
+      23,
+      93,
+      32,
+      99,
+      68,
+      29,
+      144,
+      204,
+      35
+    ],
+    [
+      157,
+      44,
+      390,
+      20,
+      45,
+      169,
+      12,
+      31,
+      108,
+      24
+    ],
+    [
+      124,
+      61,
+      142,
+      97,
+      54,
+      215,
+      23,
+      29,
+      165,
+      90
+    ]
+  ],
+  "class_names": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "svm_test_acc": 0.4881,
+  "svm_per_class_test_acc": [
+    0.5509999990463257,
+    0.5849999785423279,
+    0.3630000054836273,
+    0.34599998593330383,
+    0.5019999742507935,
+    0.35100001096725464,
+    0.5379999876022339,
+    0.5139999985694885,
+    0.6240000128746033,
+    0.5070000290870667
+  ],
+  "largest_disagreements": [
+    {
+      "class_a": "bird",
+      "class_b": "deer",
+      "svm_pairwise_test_error": 0.1595,
+      "cluster_overlap": 0.923,
+      "gap_cluster_minus_svm": 0.7635
+    },
+    {
+      "class_a": "deer",
+      "class_b": "frog",
+      "svm_pairwise_test_error": 0.1155,
+      "cluster_overlap": 0.865,
+      "gap_cluster_minus_svm": 0.7495
+    },
+    {
+      "class_a": "dog",
+      "class_b": "frog",
+      "svm_pairwise_test_error": 0.0615,
+      "cluster_overlap": 0.809,
+      "gap_cluster_minus_svm": 0.7475
+    },
+    {
+      "class_a": "bird",
+      "class_b": "frog",
+      "svm_pairwise_test_error": 0.1015,
+      "cluster_overlap": 0.841,
+      "gap_cluster_minus_svm": 0.7395
+    },
+    {
+      "class_a": "cat",
+      "class_b": "frog",
+      "svm_pairwise_test_error": 0.0945,
+      "cluster_overlap": 0.818,
+      "gap_cluster_minus_svm": 0.7235
+    }
+  ],
+  "smallest_disagreements": [
+    {
+      "class_a": "frog",
+      "class_b": "ship",
+      "svm_pairwise_test_error": 0.0185,
+      "cluster_overlap": 0.419,
+      "gap_cluster_minus_svm": 0.4005
+    },
+    {
+      "class_a": "deer",
+      "class_b": "truck",
+      "svm_pairwise_test_error": 0.0155,
+      "cluster_overlap": 0.411,
+      "gap_cluster_minus_svm": 0.3955
+    },
+    {
+      "class_a": "frog",
+      "class_b": "truck",
+      "svm_pairwise_test_error": 0.027,
+      "cluster_overlap": 0.404,
+      "gap_cluster_minus_svm": 0.377
+    }
+  ]
+}

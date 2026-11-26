@@ -1,0 +1,94 @@
+[rep] fixed representation = DAE latent 256, dim = 256
+[data] train=45000 val=5000 test=10000  mean=(0.4913, 0.4822, 0.4467) std=(0.247, 0.2435, 0.2617)
+
+==============================================================================
+Q4(a)  C x kernel sweep
+==============================================================================
+  sweep fitted on 10000 stratified training codes (compute budget; stated in the report), validated on 5000
+  linear   C=0.001    train=0.4496 val=0.3672 SV=0.977 (12.3s)
+  linear   C=0.01     train=0.5024 val=0.3750 SV=0.927 (11.4s)
+  linear   C=0.1      train=0.5278 val=0.3708 SV=0.892 (22.9s)
+/DATA/p25_aniruddha/miniconda3/envs/ml3/lib/python3.11/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=2000000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+  linear   C=1        train=0.5368 val=0.3668 SV=0.882 (119.1s)
+/DATA/p25_aniruddha/miniconda3/envs/ml3/lib/python3.11/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=2000000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+  linear   C=10       train=0.5246 val=0.3606 SV=0.883 (223.0s)
+/DATA/p25_aniruddha/miniconda3/envs/ml3/lib/python3.11/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=2000000).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+  linear   C=100      train=0.3800 val=0.3022 SV=0.990 (635.0s)
+  poly     C=0.001    train=0.2179 val=0.1686 SV=1.000 (15.9s)
+  poly     C=0.01     train=0.3535 val=0.2636 SV=1.000 (15.3s)
+  poly     C=0.1      train=0.7103 val=0.4196 SV=0.977 (13.3s)
+  poly     C=1        train=0.9174 val=0.4406 SV=0.950 (12.7s)
+  poly     C=10       train=0.9895 val=0.4114 SV=0.932 (13.6s)
+  poly     C=100      train=0.9997 val=0.3910 SV=0.927 (13.5s)
+  rbf      C=0.001    train=0.2648 val=0.2314 SV=1.000 (26.2s)
+  rbf      C=0.01     train=0.2657 val=0.2316 SV=1.000 (26.2s)
+  rbf      C=0.1      train=0.3721 val=0.2992 SV=0.999 (24.9s)
+  rbf      C=1        train=0.7969 val=0.4340 SV=0.981 (23.4s)
+  rbf      C=10       train=0.9766 val=0.4316 SV=0.979 (25.4s)
+  rbf      C=100      train=0.9989 val=0.4190 SV=0.976 (25.6s)
+  sigmoid  C=0.001    train=0.2546 val=0.2330 SV=1.000 (19.9s)
+  sigmoid  C=0.01     train=0.2544 val=0.2328 SV=1.000 (19.6s)
+  sigmoid  C=0.1      train=0.3973 val=0.3552 SV=0.992 (17.6s)
+  sigmoid  C=1        train=0.3599 val=0.3620 SV=0.945 (14.8s)
+  sigmoid  C=10       train=0.2850 val=0.3322 SV=0.858 (12.7s)
+  sigmoid  C=100      train=0.2935 val=0.3206 SV=0.813 (11.8s)
+[saved] results/q4/a_svm_sweep.csv
+[plot] results/q4/a_svm_sweep.png
+  selected on validation: kernel=poly C=1.0
+  FINAL SVM test accuracy = 0.4881  (fit on 20000 codes, 36s)
+[plot] results/q4/a_svm_confusion.png
+[saved] results/q4/a_results.json
+
+==============================================================================
+Q4(b)  the hardest class pairs for the selected SVM
+==============================================================================
+  automobile/truck: err=0.179 |score|=0.756 sep/spread=0.097
+[plot] results/q4/b_pair_automobile_truck.png
+  cat/dog: err=0.177 |score|=0.675 sep/spread=0.066
+[plot] results/q4/b_pair_cat_dog.png
+  bird/deer: err=0.160 |score|=0.755 sep/spread=0.074
+[plot] results/q4/b_pair_bird_deer.png
+[plot] results/q4/b_decision_values.png
+[saved] results/q4/b_hard_pairs.csv
+[saved] results/q4/b_results.json
+
+==============================================================================
+Q4(c)  clustering the same fixed representation
+==============================================================================
+  kmeans  k=5   sil=-0.004 val ARI=0.040 NMI=0.074
+  kmeans  k=10  sil=-0.045 val ARI=0.052 NMI=0.098
+  kmeans  k=15  sil=-0.049 val ARI=0.043 NMI=0.095
+  kmeans  k=20  sil=-0.060 val ARI=0.047 NMI=0.102
+  kmeans  k=30  sil=-0.089 val ARI=0.045 NMI=0.110
+  kmeans  k=40  sil=-0.089 val ARI=0.040 NMI=0.108
+  gmm     k=5   sil=-0.168 val ARI=0.026 NMI=0.066
+  gmm     k=10  sil=-0.226 val ARI=0.022 NMI=0.065
+  gmm     k=15  sil=-0.231 val ARI=0.023 NMI=0.065
+  gmm     k=20  sil=-0.238 val ARI=0.024 NMI=0.073
+  gmm     k=30  sil=-0.240 val ARI=0.024 NMI=0.088
+  gmm     k=40  sil=-0.240 val ARI=0.028 NMI=0.100
+  ward    k=5   sil=0.133 val ARI=0.002 NMI=0.020
+  ward    k=10  sil=0.070 val ARI=0.025 NMI=0.065
+  ward    k=15  sil=-0.130 val ARI=0.046 NMI=0.100
+  ward    k=20  sil=-0.128 val ARI=0.046 NMI=0.102
+  ward    k=30  sil=-0.117 val ARI=0.050 NMI=0.110
+  ward    k=40  sil=-0.107 val ARI=0.043 NMI=0.111
+[saved] results/q4/c_cluster_selection.csv
+  selected: kmeans k=10 (validation ARI); purely unsupervised pick would be ward k=5
+  TEST ARI=0.0538  NMI=0.1016
+[plot] results/q4/c_contingency.png
+[saved] results/q4/c_svm_vs_cluster_pairs.csv
+  disagreement: bird/deer SVM err=0.160 but cluster overlap=0.923
+  disagreement: deer/frog SVM err=0.116 but cluster overlap=0.865
+  disagreement: dog/frog SVM err=0.061 but cluster overlap=0.809
+[plot] results/q4/c_svm_vs_cluster.png
+[saved] results/q4/c_results.json
+[saved] results/q4/q4_summary.json
+
+==============================================================================
+Q4 done -> results/q4/
+==============================================================================
+exit 0

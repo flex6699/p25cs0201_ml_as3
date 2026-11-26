@@ -1,0 +1,35 @@
+{
+  "rows": [
+    {
+      "model": "ae_latent16",
+      "bottleneck": 16,
+      "compression_vs_3072_pixels": 192.0,
+      "params": 1258003,
+      "val_mse": 0.016071,
+      "val_psnr_db": 17.94
+    },
+    {
+      "model": "ae_latent64",
+      "bottleneck": 64,
+      "compression_vs_3072_pixels": 48.0,
+      "params": 1552963,
+      "val_mse": 0.006969,
+      "val_psnr_db": 21.568
+    },
+    {
+      "model": "ae_latent256",
+      "bottleneck": 256,
+      "compression_vs_3072_pixels": 12.0,
+      "params": 2732803,
+      "val_mse": 0.002524,
+      "val_psnr_db": 25.979,
+      "test_mse": 0.002537,
+      "test_psnr_db": 25.956
+    }
+  ],
+  "selected_latent": 256,
+  "selection_rule": "lowest validation reconstruction MSE",
+  "selected_test_mse": 0.002537428323427836,
+  "selected_test_psnr_db": 25.95606216735647,
+  "note": "Reconstruction error alone always prefers the widest bottleneck; part (c) checks whether that is also the best code for classification."
+}

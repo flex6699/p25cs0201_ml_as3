@@ -1,0 +1,39 @@
+{
+  "name": "mlp_matched_block4",
+  "params": 1149901,
+  "lr": 0.1,
+  "lr_trials": [
+    {
+      "lr": 0.2,
+      "val_acc": 0.5354
+    },
+    {
+      "lr": 0.1,
+      "val_acc": 0.5446
+    },
+    {
+      "lr": 0.05,
+      "val_acc": 0.539
+    },
+    {
+      "lr": 0.02,
+      "val_acc": 0.5352
+    }
+  ],
+  "epochs": 60,
+  "batch_size": 128,
+  "augment": true,
+  "transform": "block4",
+  "optimiser": {
+    "name": "sgd",
+    "momentum": 0.9,
+    "nesterov": true,
+    "weight_decay": 0.0005,
+    "schedule": "cosine",
+    "warmup_epochs": 2,
+    "grad_clip": 5.0
+  },
+  "best_val_acc": 0.6394,
+  "final_val_acc": 0.639,
+  "final_train_acc": 0.6384666666666666
+}

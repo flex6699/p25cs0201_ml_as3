@@ -1,0 +1,453 @@
+% ML Assignment 3 report -- CVPR two-column format (official CVPR author kit)
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\input{preamble}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{multirow}
+\usepackage{xcolor}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+\def\confName{CVPR}
+\def\confYear{2027}
+
+% ---- repository and final code/results commit ---------------------------
+\newcommand{\repourl}{\url{https://github.com/flex6699/p25cs0201_ml_as3}}
+\newcommand{\commithash}{\texttt{a302006d768353ae1f53cb15ba5095a1cc51dec1}}
+% ------------------------------------------------------------------------
+
+\title{What MLPs, CNNs and Autoencoders Actually Use on CIFAR-10:\\Controlled Experiments with MLPs, CNNs, Autoencoders, SVMs and Clustering}
+
+\author{Aniruddha Bohra\\
+Roll number: p25cs0201\\
+Machine Learning, Assignment 3\\
+{\small Code: \repourl}\\
+{\small Final commit: \commithash}
+}
+
+\begin{document}
+\sloppy\emergencystretch=1.5em
+\maketitle
+
+% =======================================================================
+\begin{abstract}
+We run a set of controlled experiments on CIFAR-10 in which every comparison changes one factor at a time. At a matched budget of 1.15\,M parameters a CNN beats an MLP by 28.7 points of test accuracy, while growing the MLP $14\times$ recovers only 3.5 points, so capacity is not the reason MLPs fail. A fixed pixel permutation leaves the MLP unchanged but removes 90\% of the CNN's margin, which identifies spatial structure as the reason. An area-matched occlusion test shows that the CNN depends on the object at the image centre far more than on context, and becomes confidently wrong when the object is hidden. With 50\% label noise, an over-parameterised MLP generalises before it memorises. For autoencoders, reconstruction quality and class information do not always agree. Finally, on a fixed learned representation, an SVM and an unsupervised Gaussian mixture find nearly the same class structure (92.5\% accuracy vs.\ test ARI 0.84), and they disagree on where cats leak to. All numbers are reported on the official test set after every choice was fixed on a 5,000-image validation split.
+\end{abstract}
+
+% =======================================================================
+\section{Common setup}
+\label{sec:setup}
+
+\paragraph{Data and split.}
+CIFAR-10~\cite{krizhevsky2009cifar} (50k train, 10k test) is split once, stratified, into 45,000 training and 5,000 validation images with \texttt{scikit-learn}~\cite{pedregosa2011scikit} and seed \textbf{250201} (the digits of roll number p25cs0201, in order). The saved indices (\texttt{results/shared/split\_indices.npz}) are reused everywhere. Every choice (learning rate, checkpoint, bottleneck, corruption, representation, SVM $C$/kernel, clustering method/$k$) uses the validation split; the test set is evaluated only after all choices are frozen. Inputs are normalised with training-split statistics.
+
+\paragraph{Shared training recipe.}
+All classifiers share the recipe in \cref{tab:recipe}; both families selected learning rate 0.1. No pretrained weights, external data or architecture search are used; everything is implemented in PyTorch~\cite{paszke2019pytorch}.
+
+\begin{table}[t]
+\centering\small
+\caption{Shared recipe for every classifier (the fairness contract of Q1 and Q2).}
+\label{tab:recipe}
+\begin{tabular}{@{}p{2.55cm}p{5.35cm}@{}}
+\toprule
+Optimiser & SGD, Nesterov, momentum 0.9 \\
+Weight decay / grad clip & $5{\times}10^{-4}$ / 5.0 \\
+Epochs / batch & 60 / 128 \\
+LR schedule & cosine, 2 warm-up epochs \\
+LR selection & grid $\{0.2,0.1,0.05,0.02\}$ on val (per family) \\
+Augmentation & crop (pad 4, reflect) + h-flip, before any transform \\
+Checkpoint & best validation accuracy \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Models.}
+\emph{MLP}: $3072\!\rightarrow\!h\!\rightarrow\!h/2\!\rightarrow\!10$ with BatchNorm and ReLU, where $h$ is chosen by bisection to hit a parameter target. \emph{CNN}: a VGG-style network with three stages of two $3{\times}3$ conv--BN--ReLU layers (widths 64, 128, 256), max-pooling after each stage, global average pooling, dropout 0.1 and a linear classifier. Its width is chosen to match the MLP's parameter count. \emph{Autoencoder}: a convolutional encoder (three stride-2 stages, each followed by a $3{\times}3$ refinement conv, base width 48), a linear bottleneck, and a mirrored decoder with transposed convolutions, ending in a sigmoid. It has no skip connections.
+
+\paragraph{Reuse.}
+Models are trained once and reused (\cref{tab:reuse}); each reuse is also stated where it happens.
+
+\begin{table}[t]
+\centering\small
+\caption{Artefacts reused across questions.}
+\label{tab:reuse}
+\begin{tabular}{@{}p{3.25cm}lp{2.75cm}@{}}
+\toprule
+Artefact & Introduced & Reused in \\
+\midrule
+45k/5k split, seed 250201 & Setup & all \\
+MLP 1.15\,M, clean / permuted & Q1(a) & Q2(a,b,c) \\
+CNN 1.15\,M, clean & Q1(a) & Q2(a,c), Q3(b,c), Q4 \\
+CNN 1.15\,M, permuted & Q1(a) & Q2(b) \\
+AEs, bottleneck 16/64/256 & Q3(a) & Q3(b,c) \\
+Denoising AE & Q3(b) & Q3(c) \\
+Fixed representation (\cref{sec:q4}) & Q3(c) & Q4(a,b,c) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =======================================================================
+\section{Q1: Why do MLPs perform poorly?}
+\label{sec:q1}
+
+\subsection{(a) Capacity or spatial structure?}
+\paragraph{Hypothesis and design.}
+We test \emph{``the MLP cannot exploit spatial structure''} against \emph{``the MLP has too little capacity''}. If capacity were the bottleneck, growing the MLP should close most of the gap to a CNN. If spatial structure is the reason, (i) a CNN with the \emph{same} parameter count should win by a large margin and (ii) destroying spatial structure should remove the CNN's advantage but not affect the MLP. We train an MLP capacity ladder (0.30, 1.15, 4.0, 16.0\,M parameters) and a parameter-matched MLP/CNN pair (1,149,901 vs.\ 1,148,874, ratio 0.999) on clean images and under one fixed permutation of the 1,024 pixel positions (all pixel values and RGB triples kept; identical for train, val and test).
+
+\paragraph{Fairness.}
+Only the factor under study changes (parameter count in the ladder; architecture or permutation in the pair). All models share the recipe, split and augmentation; augmentation is applied \emph{before} the permutation, so clean and permuted models see the same augmentation distribution. Parameter count is the controlled budget because it is what ``capacity'' means in the competing explanation.
+
+\begin{table}[t]
+\centering\small
+\caption{Q1(a): all compared models (test accuracy is the final result; train/val are from the selected checkpoint).}
+\label{tab:q1a}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrccc@{}}
+\toprule
+Model & Input & Params & Train & Val & \textbf{Test} \\
+\midrule
+MLP 96-48     & clean & 0.30\,M  & 56.2 & 59.1 & 58.3 \\
+MLP 353-176   & clean & 1.15\,M  & 63.7 & 63.7 & \textbf{63.8} \\
+MLP 1101-550  & clean & 4.00\,M  & 68.3 & 66.5 & 66.3 \\
+MLP 3360-1680 & clean & 16.0\,M  & 70.7 & 67.5 & 67.3 \\
+\midrule
+MLP 353-176   & permuted & 1.15\,M & 63.7 & 63.7 & 63.6 \\
+CNN width 64  & clean    & 1.15\,M & 99.4 & 93.7 & \textbf{92.5} \\
+CNN width 64  & permuted & 1.15\,M & 69.8 & 66.8 & 66.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.43\linewidth]{figs/q1_capacity_curves.png}\hspace{4mm}
+\includegraphics[width=0.43\linewidth]{figs/q1_permutation_curves.png}
+\caption{Q1(a) train (solid) and validation (dashed) accuracy. Left: the MLP capacity ladder. Right: the matched MLP/CNN pair on clean and permuted pixels.}
+\label{fig:q1a}
+\end{figure*}
+
+\paragraph{Results.}
+Growing the MLP $14\times$ (1.15$\to$16\,M) adds only 3.5 test points, with shrinking gains (+5.5, +2.5, +1.0) and a train--val gap opening at 16\,M (\cref{tab:q1a,fig:q1a}). At the \emph{same} 1.15\,M budget the CNN reaches 92.5\%, 28.7 points above the MLP. The permutation changes the MLP by $-0.2$ points (noise; its first layer can absorb any fixed permutation) but costs the CNN 26.0 points, leaving it only 2.9 points ahead.
+
+\paragraph{Interpretation.}
+Capacity explains at most a few points; spatial structure explains about 90\% of the CNN--MLP gap. The MLP treats the image as an unordered vector and must learn every local pattern separately at every position, whereas convolution reuses one detector everywhere. Limitation: with the shared 60-epoch budget the MLP curves still rise slowly, but their slope rules out approaching the CNN.
+
+\subsection{(b) Structure before memorisation}
+\paragraph{Setting.}
+The labels of a fixed random 50\% of the training images (seed 250204) are replaced by a different, uniformly chosen class. A 16\,M-parameter MLP (356 parameters per example) is trained for 80 epochs without augmentation, dropout or weight decay. Every epoch we record validation accuracy, accuracy on the clean half, and accuracy on the corrupted half against the \emph{assigned} wrong label (memorisation) and against the \emph{true} label (generalisation). A control is trained on 100\% random labels~\cite{zhang2017rethinking}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{figs/q1_memorisation.png}
+\caption{Q1(b) training trajectory with 50\% corrupted labels. The dotted green curve is the fraction of corrupted images predicted as their \emph{true} class. It peaks early, while memorisation (orange) is still near chance.}
+\label{fig:q1b}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Q1(b): measurements across training (\%).}
+\label{tab:q1b}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+Epoch & Val & Clean half & \multicolumn{2}{c}{Corrupted half vs.} \\
+      &     &            & assigned & true \\
+\midrule
+1  & 23.7 & 25.5 & 9.3  & 23.6 \\
+5  & 38.6 & 48.7 & 11.8 & \textbf{36.6} \\
+9  & \textbf{38.7} & 60.6 & 23.0 & 31.3 \\
+15 & 33.3 & 74.5 & 50.6 & 18.4 \\
+80 & 32.1 & 100.0 & 100.0 & 0.0 \\
+\midrule
+\multicolumn{5}{@{}l}{Control, 100\% random labels: train 100.0, val 5.6} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results and argument.}
+By epoch 5 validation accuracy is 38.6\%, within 0.2 points of its maximum, while the corrupted labels are fitted at only 11.8\% (chance $\approx$10\%); meanwhile the network predicts the \emph{true} class for 36.6\% of the corrupted images, labels it never saw (\cref{fig:q1b,tab:q1b}). It is learning transferable class structure. After epoch 9 this reverses: memorisation rises (50\% by epoch 15, 100\% by 80), true-label accuracy on those images falls to 0, and validation accuracy drops 6.6 points. The control fits pure noise (100\% train, 5.6\% val), so early generalisation is the optimiser's first choice, not a capacity limit. Useful structure is learned \emph{before} memorisation dominates~\cite{arpit2017closer}; the phases overlap around epochs 6--9, and early stopping on validation (epoch 9) keeps the generalising solution.
+
+% =======================================================================
+\section{Q2: CNN vs.\ MLP}
+\label{sec:q2}
+
+\subsection{(a) A fair comparison and a proposed reason}
+\paragraph{Fairness criterion (fixed before the results).}
+The models must differ \emph{only in how pixels connect to features}: (i) parameters matched within 5\% (achieved 0.1\%), (ii) identical optimiser, schedule, epochs, batch, weight decay and clipping, (iii) identical split and augmentation, (iv) learning rates from the same grid on the same validation split, (v) one test evaluation. We reuse the matched pair from Q1(a) (\cref{tab:q2}).
+
+\paragraph{Proposed reason.}
+\emph{Convolution shares weights over local neighbourhoods, so the CNN exploits the spatial arrangement of pixels, which the MLP cannot use at all.} This predicts that removing the arrangement while keeping every pixel value hurts only the CNN.
+
+\begin{table}[t]
+\centering\small
+\caption{Q2: compared models (reused from Q1(a)). Conf.\ is the mean max-softmax probability; ECE uses 15 bins~\cite{guo2017calibration}.}
+\label{tab:q2}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llrcccc@{}}
+\toprule
+Model & Input & Params & Val & \textbf{Test} & Conf. & ECE \\
+\midrule
+MLP & clean    & 1,149,901 & 63.7 & 63.8 & 0.63 & 0.017 \\
+CNN & clean    & 1,148,874 & 93.7 & \textbf{92.5} & 0.96 & 0.031 \\
+MLP & permuted & 1,149,901 & 63.7 & 63.6 & 0.63 & 0.011 \\
+CNN & permuted & 1,148,874 & 66.8 & 66.5 & 0.69 & 0.027 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{(b) Same pixels, no spatial structure}
+\paragraph{Prediction (stated beforehand).}
+Under a fixed pixel permutation the MLP should be unchanged up to optimisation noise, and the CNN should lose most of its margin over the MLP.
+
+\paragraph{Result.}
+Both models were retrained on permuted images (same permutation on the test set). The MLP moves by $-0.2$ points; the CNN falls from 92.5\% to 66.5\%, so the gap shrinks from 28.7 to 2.9 points and 89.7\% of the margin disappears (\cref{tab:q2}), as predicted. The small remaining edge plausibly comes from colour and intensity statistics that pooling still captures. Calibration stays good throughout (ECE $\le$ 0.031).
+
+\subsection{(c) Object or context?}
+\paragraph{Two explanations.}
+Part (b) shows the CNN needs spatial structure but not \emph{which} region it reads. \textbf{E\textsubscript{object}}: it decides mainly from the object, which in CIFAR-10 sits near the centre. \textbf{E\textsubscript{context}}: it relies substantially on the surroundings (sky, water, road, grass). We hide either a centred square or an outer border ring covering the \emph{same number of pixels} (\eg 361 vs.\ 348), filled with the training mean colour, at five sizes (12--53\% of the image). E\textsubscript{object} predicts much larger damage from centre occlusion; E\textsubscript{context} predicts similar damage or more from the border. The clean Q1(a) models are evaluated without retraining.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{figs/q2_occlusion_curves.png}
+\caption{Q2(c) test accuracy (solid) and mean confidence (dashed) under area-matched centre and border occlusion.}
+\label{fig:q2c}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Q2(c): test accuracy (\%) under area-matched occlusion. ECE for the CNN in brackets.}
+\label{tab:q2c}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Occluded & \multicolumn{2}{c}{CNN} & \multicolumn{2}{c}{MLP} \\
+fraction & centre & border & centre & border \\
+\midrule
+0\%        & \multicolumn{2}{c}{92.5 (0.03)} & \multicolumn{2}{c}{63.8} \\
+12\%       & 64.4 (0.17) & 90.6 (0.04) & 52.8 & 55.1 \\
+22--23\%   & 41.6 (0.35) & 87.7 (0.06) & 41.4 & 47.5 \\
+34--35\%   & 26.4 (0.49) & 84.0 (0.08) & 30.1 & 42.5 \\
+43--44\%   & 21.8 (0.52) & 78.3 (0.11) & 26.5 & 38.1 \\
+52--53\%   & 16.1 (0.59) & 72.5 (0.15) & 23.1 & 35.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Errors.}
+The results support E\textsubscript{object} (\cref{fig:q2c,tab:q2c}): at equal area, centre occlusion costs the CNN 48.6 points more than border occlusion on average, at all five sizes (35\% hidden: 26.4\% centre vs.\ 84.0\% border). Context still matters for some classes: border occlusion hurts \emph{ship} ($-$24.1) and \emph{deer} ($-$18.4) most, consistent with water and vegetation backgrounds, but \emph{automobile} only $-$1.7. The MLP shows the same ordering with a much smaller gap (12.4 points at 35\%).
+
+\paragraph{Confidence.}
+Under border occlusion the CNN stays calibrated (ECE 0.04--0.15). Under centre occlusion its confidence stays at 0.73--0.82 while accuracy falls to 16--64\% (ECE up to 0.59). The confusion matrix (\cref{fig:q2conf}) shows why: with a $19{\times}19$ centre patch hidden, 52.6\% of all test images are predicted \emph{truck} (incl.\ 790 automobiles, 636 ships, 615 airplanes) and animals collapse onto \emph{cat} and \emph{bird}. The 95.4\% ``accuracy'' on truck is thus a default prediction, not robustness: the CNN matches the grey occluder to a box-shaped vehicle instead of becoming uncertain.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\linewidth]{figs/q2_confusion_centre.png}
+\caption{Q2(c) CNN test confusion matrix with a centred $19{\times}19$ patch (35\% of pixels) occluded. Predictions collapse onto \emph{truck}.}
+\label{fig:q2conf}
+\end{figure}
+
+\paragraph{Conclusion linking (a)--(c).}
+A matched CNN beats an MLP by 28.7 points (a); almost all of this margin depends on spatial arrangement (b); and the arrangement that matters is the object region, without which the CNN fails confidently rather than falling back on context (c).
+
+% =======================================================================
+\section{Q3: Convolutional autoencoders}
+\label{sec:q3}
+
+\paragraph{Training protocol (shared by all autoencoders).}
+Adam (learning rate $2{\times}10^{-3}$, weight decay $10^{-5}$), cosine schedule, 40 epochs, batch size 128, per-pixel MSE on images in $[0,1]$, and crop-plus-flip augmentation of the target image. No labels are used at any point.
+
+\subsection{(a) Three bottleneck sizes}
+The three autoencoders share the same convolutional encoder and decoder (\cref{sec:setup}) and differ \emph{only} in the width of the linear bottleneck: 16, 64 and 256 units, \ie compression ratios of $192{\times}$, $48{\times}$ and $12{\times}$ relative to the 3,072 input values. The parameter counts differ only through the two bottleneck projections. All three use the same optimiser, schedule, epochs and seed.
+
+\begin{table}[t]
+\centering\small
+\caption{Q3(a): autoencoders differing only in bottleneck width. Selection uses validation MSE. Test MSE is reported for the selected model only.}
+\label{tab:q3a}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}rrrccc@{}}
+\toprule
+Bottleneck & Compr. & Params & Val MSE & Val PSNR & Test MSE \\
+\midrule
+16  & 192$\times$ & 1,258,003 & 0.01607 & 17.94 & -- \\
+64  & 48$\times$  & 1,552,963 & 0.00697 & 21.57 & -- \\
+\textbf{256} & 12$\times$ & 2,732,803 & \textbf{0.00252} & \textbf{25.98} & \textbf{0.00254} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Selection.}
+On reconstruction error alone the 256-unit model is chosen: its validation MSE is 2.8$\times$ lower than the 64-unit and 6.4$\times$ lower than the 16-unit model (\cref{tab:q3a}), gaps far larger than epoch-to-epoch fluctuation. Its test MSE (0.00254, 25.96\,dB) matches validation. Wider bottlenecks always win on this criterion; (c) asks whether that is also the most useful code.
+
+\subsection{(b) Denoising: masking}
+\paragraph{Corruption and protocol.}
+One $16{\times}16$ black square (25\% of pixels) per image at a random position. The pixels are lost, but images are spatially redundant, so the hole can plausibly be inferred from context~\cite{pathak2016context}. The denoising autoencoder (architecture of the selected model, bottleneck 256) is trained on masked inputs (fresh mask per batch) with clean targets~\cite{vincent2008denoising} and no labels. Validation/test masks are fixed by seed. The classifier is the frozen clean CNN from Q1(a); the clean autoencoder from (a) is the baseline.
+
+\begin{table}[t]
+\centering\small
+\caption{Q3(b): the fixed Q1(a) CNN on masked test images and on reconstructions. ``Recovered'' is the share of the accuracy lost to masking that is regained.}
+\label{tab:q3b}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Input to the fixed CNN & PSNR & \textbf{Test acc.} & Recovered \\
+\midrule
+Clean images                    & --    & 92.5 & -- \\
+Masked images                   & 11.6  & 51.7 & 0\% \\
+\midrule
+Clean-AE, full output           & 11.6  & 28.1 & $-$58\% \\
+Denoising-AE, full output       & 20.7  & 28.5 & $-$57\% \\
+Clean-AE, hole only             & 11.8  & 53.5 & 5\% \\
+\textbf{Denoising-AE, hole only} & 22.4 & \textbf{73.7} & \textbf{54\%} \\
+\midrule
+Clean-AE on clean images        & 26.0  & 52.3 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.58\linewidth]{figs/q3_denoising_examples.png}
+\caption{Q3(b) rows: clean test image, masked input, clean-AE output, denoising-AE output, and denoising-AE hole fill (observed pixels kept, reconstruction used only inside the mask).}
+\label{fig:q3b}
+\end{figure*}
+
+\paragraph{Results.}
+Masking drops the CNN from 92.5\% to 51.7\% (\cref{tab:q3b}). Feeding either autoencoder's full output makes things \emph{worse} (28\%), although the denoising autoencoder raises PSNR from 11.6 to 20.7\,dB: any pass through the bottleneck blurs the whole image (\cref{fig:q3b}), and the CNN gets only 52.3\% even on reconstructions of \emph{clean} images. To separate this blur from what is filled into the hole, we keep the observed pixels and use the reconstruction only where the input is black in all channels. This hole-only composite lifts accuracy to 73.7\%, recovering 54\% of the lost accuracy, versus 5\% for the clean autoencoder, which never learned to fill holes.
+
+\paragraph{Decision.}
+Denoising recovers a substantial part, but not all, of the information the classifier needs, and that information lies in the coarse shape and colour synthesised inside the hole. Using the whole reconstruction destroys more elsewhere than it restores: 9\,dB better PSNR than the masked image, but 23 points lower accuracy. PSNR is a poor proxy for class information.
+
+\subsection{(c) Class information in the frozen codes}
+\paragraph{Protocol.}
+Encoders are frozen; a linear probe (logistic regression on standardised codes, AdamW, 40 epochs, checkpoint by validation accuracy) is trained on the 45k training codes and compared with the same model's test reconstruction MSE. Raw pixels and the 256-d penultimate features of the Q1(a) CNN are references.
+
+\begin{table}[t]
+\centering\small
+\caption{Q3(c): reconstruction quality vs.\ linear-probe accuracy on the test set (frozen encoders).}
+\label{tab:q3c}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrccc@{}}
+\toprule
+Representation & Dim & Test MSE & PSNR & \textbf{Probe test} \\
+\midrule
+AE 16              & 16   & 0.01616 & 17.9 & 33.4 \\
+AE 64              & 64   & 0.00702 & 21.5 & 38.0 \\
+AE 256             & 256  & 0.00254 & 26.0 & 40.8 \\
+Denoising AE 256   & 256  & 0.00411 & 23.9 & \textbf{43.7} \\
+\midrule
+Raw pixels         & 3072 & --      & --   & 39.9 \\
+CNN (supervised)   & 256  & --      & --   & 92.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Do the two quantities agree?}
+Only partly (\cref{tab:q3c}). Across the three clean autoencoders the rankings agree perfectly (Spearman $\rho=1.0$). The agreement breaks when the objective changes: the denoising autoencoder reconstructs \emph{worse} (23.9 vs.\ 26.0\,dB) but its code is \emph{more} informative (43.7\% vs.\ 40.8\%) and the only one clearly above raw pixels (+3.8). Inpainting requires knowing what the object looks like, pushing the code towards object-level structure. All autoencoder codes remain far below supervised CNN features (92.3\%): reconstruction mostly preserves information the label does not need. The two quantities agree only within a fixed objective.
+
+% =======================================================================
+\section{Q4 (bonus): SVMs and clustering on a fixed representation}
+\label{sec:q4}
+
+\paragraph{The fixed representation.}
+Among the Q3(c) candidates, the 256-d penultimate features of the Q1(a) CNN had the highest \emph{validation} probe accuracy (93.6\% vs.\ 43.3\% for the best autoencoder code), so they were exported once and kept fixed for all of Q4 (standardised with training statistics). Because the CNN was trained on the same 45k images, training codes are more separable than validation/test codes. Following the brief, the sweep uses one fixed stratified 10k training subset (seed 250201) chosen before model selection; the selected SVM is refit once on a fixed stratified 20k subset (seed 250202) and tested once. Both index sets are saved (\texttt{results/shared/q4\_svm\_subsets.npz}). We use libsvm via scikit-learn~\cite{cortes1995support,pedregosa2011scikit} (one-vs-one).
+
+\subsection{(a) Effect of $C$ and the kernel}
+
+\begin{table*}[t]
+\centering\small
+\caption{Q4(a) full sweep (\%): training accuracy, validation accuracy and fraction of training points that are support vectors (SV), on the fixed 10k training subset. Bold: the setting selected on validation.}
+\label{tab:q4a}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}r|ccc|ccc|ccc|ccc@{}}
+\toprule
+ & \multicolumn{3}{c|}{linear} & \multicolumn{3}{c|}{polynomial ($d{=}3$)} & \multicolumn{3}{c|}{RBF} & \multicolumn{3}{c}{sigmoid} \\
+$C$ & train & val & SV & train & val & SV & train & val & SV & train & val & SV \\
+\midrule
+$10^{-3}$ & 99.8 & \textbf{93.9} & 17.8 & 99.5 & 92.9 & 62.7 & 99.8 & 93.4 & 100.0 & 99.4 & 93.0 & 100.0 \\
+$10^{-2}$ & 100.0 & 93.9 & 7.1  & 99.8 & 93.8 & 29.6 & 99.8 & 93.7 & 62.4 & 99.8 & 93.7 & 67.3 \\
+$10^{-1}$ & 100.0 & 93.7 & 5.1  & 99.9 & 93.8 & 12.0 & 99.9 & 93.9 & 24.5 & 99.8 & 93.8 & 29.1 \\
+$1$       & 100.0 & 93.6 & 5.0  & 100.0 & 93.9 & 6.1 & 99.9 & 93.7 & 10.3 & 99.8 & 93.7 & 10.6 \\
+$10$      & 100.0 & 93.6 & 5.0  & 100.0 & 93.8 & 5.6 & 100.0 & 93.8 & 8.0 & 99.7 & 93.0 & 4.8 \\
+$10^{2}$  & 100.0 & 93.6 & 5.0  & 100.0 & 93.8 & 5.6 & 100.0 & 93.9 & 7.9 & 99.7 & 92.4 & 4.1 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{figs/q4_svm_sweep.png}
+\caption{Q4(a) training accuracy, validation accuracy and support-vector fraction against $C$, one panel per kernel (all on one 0--1 axis).}
+\label{fig:q4a}
+\end{figure*}
+
+\paragraph{Observations.}
+Three regimes appear (\cref{tab:q4a,fig:q4a}). \emph{Small $C$ (underfitting):} at $C{=}10^{-3}$ RBF and sigmoid keep \emph{every} training point as a support vector and have their lowest validation accuracy (93.4\%, 93.0\%); the margin is so wide that the decision function is nearly an average (polynomial: 62.7\% SVs, 92.9\%). \emph{Moderate $C$:} the support set shrinks tenfold (RBF 100\%$\to$10\%) while validation accuracy rises slightly and plateaus. \emph{Large $C$:} linear and polynomial stop changing for $C\ge1$ because the training codes are separable; sigmoid loses 1.4 points (93.8$\to$92.4\%) as its support set shrinks to 4\%, \ie it overfits a narrow boundary (its training accuracy also dips, as the sigmoid kernel is not PSD and the problem is non-convex). Training accuracy is $\approx$100\% everywhere, inherited from the CNN, so the train--val gap cannot reveal underfitting here; the SV fraction is the informative quantity. The best validation accuracy comes from the \emph{most} regularised linear SVM, consistent with the train/test feature shift: a wide margin that ignores the over-clean training geometry generalises best.
+
+\paragraph{Selection and test result.}
+Selected on validation: linear, $C{=}10^{-3}$ (93.9\%, the highest of 24 settings, though nine are within 0.1 points). Refit on 20k it uses 12.6\% support vectors and reaches \textbf{92.5\% test accuracy}, equal to the CNN's own linear head: a max-margin classifier extracts no extra class information from this representation.
+
+\subsection{(b) Difficult class pairs}
+
+\begin{table}[t]
+\centering\small
+\caption{Q4(b): the three hardest test pairs for the selected SVM. Err.: pairwise test error. In margin: test points of the pair with $|f|<1$. Sep.: centroid distance / mean within-class radius.}
+\label{tab:q4b}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Pair & Conf. & Err. & $\overline{|f|}$ & In margin & SVs & Sep. \\
+\midrule
+cat / dog         & 139 & 7.0\% & 2.58 & 21.1\% & 360/280 & 1.59 \\
+automobile / truck & 44 & 2.2\% & 2.74 & 10.0\% & 186/213 & 2.09 \\
+bird / cat        & 41  & 2.1\% & 2.63 & 14.1\% & 288/360 & 1.91 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.48\linewidth]{figs/q4_pair_cat_dog_compact.png}\hfill
+\includegraphics[width=0.48\linewidth]{figs/q4_pair_automobile_truck_compact.png}\\[1pt]
+\includegraphics[width=0.48\linewidth]{figs/q4_pair_bird_cat_compact.png}
+\caption{Q4(b) cat/dog (top left), automobile/truck (top right), bird/cat (bottom). Top row: three training support vectors per class. Below: the 12 test images closest to the pairwise boundary, labelled true$\to$predicted (auto = automobile, plane = airplane) with the pairwise decision value $f$. Full versions (8 support vectors per class, 16 test images) are in the repository (\texttt{results/q4/b\_pair\_*.png}).}
+\label{fig:q4b}
+\end{figure*}
+
+\paragraph{Analysis.}
+The hardest pairs are cat/dog, automobile/truck and bird/cat (\cref{tab:q4b,fig:q4b}). Cat/dog has the smallest separation ratio (1.59), the most test points inside the margin (21\%) and the most support vectors; its 139 confusions are 18\% of all 754 SVM errors. Automobile/truck is better separated (2.09) but its support vectors and near-boundary images are pickups, vans, SUVs and box trucks, for which the category itself is ambiguous. Near-boundary cat/dog images are dark, close-up, back-lit or oddly coloured (\eg a dark dog on a red background), where ear and snout cues are lost; some are predicted as neither class (dog$\to$deer, dog$\to$bird). Of the 16 test images closest to the boundary, 10 (cat/dog) and 11 (automobile/truck) are misclassified, all with $|f|<0.13$: errors concentrate in the thin band where the support vectors lie.
+
+\subsection{(c) Clustering the same representation}
+\paragraph{Protocol.}
+We cluster standardised training codes with $k$-means, a diagonal GMM and Ward clustering (fixed 10k subset; test points go to the nearest Ward centroid), $k\in\{5,10,15,20,30,40\}$, never using labels in fitting. Method and $k$ are chosen by validation ARI~\cite{hubert1985comparing}; the label-free training silhouette is reported for comparison. The selected model is fitted on all 45k training codes and assigns the test codes; test labels are used only for ARI, NMI and the contingency table.
+
+\paragraph{Results.}
+Validation ARI peaks sharply at $k{=}10$ for all methods (0.862--0.867); the selected model is a \textbf{GMM with $k{=}10$}, and the label-free silhouette also picks $k{=}10$. On the test set it reaches \textbf{ARI 0.838} and \textbf{NMI 0.831}; every class has its own dominant cluster (\cref{fig:q4c}), and majority mapping gives 92.3\% accuracy, within 0.2 points of the SVM.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\linewidth]{figs/q4_contingency.png}
+\caption{Q4(c) test cluster-to-class contingency table (GMM, $k{=}10$, fitted on training codes only).}
+\label{fig:q4c}
+\end{figure}
+
+\paragraph{Classification vs.\ clustering.}
+Mapping clusters to their majority class and counting pairwise confusions as for the SVM, the two views agree closely: per-class accuracies differ by at most 1.0 point, cat/dog is hardest for both (139 vs.\ 141 confusions) and automobile/truck gives exactly 44 in both, because the representation was itself shaped by labels.
+
+They do lead to different conclusions for \textbf{cat}. The largest discrepancy is cat/frog (46 clustering vs.\ 38 SVM confusions), almost entirely in one direction: the GMM puts 24 test cats in the frog cluster, the SVM labels only 15 cats as frog (+60\%), while frog$\to$cat is unchanged (22 vs.\ 23). The SVM thus concludes that after \emph{dog} a cat is most often confused with \emph{bird} (21 vs.\ 15 frog); the clustering says \emph{frog} (24 vs.\ 17 bird). Low-contrast, crouching or partly visible cats appear to lie in a low-density region that the GMM's broad frog component absorbs, while the label-trained SVM draws its boundary through it: clustering follows density, classification follows where labels change.
+
+\section{Protocol notes, limitations and reproducibility}
+\label{sec:notes}
+\textbf{Budget.} All classifiers use 60 epochs; the MLP validation curves still rise slowly at epoch 60, so MLP numbers are a lower bound, but the flattening across the ladder (Q1a) would not be reversed. \textbf{Design iteration.} Before the final runs, the Q3(b) corruption was changed from Gaussian noise ($\sigma{=}0.25$) to masking (heavy noise removes detail a bottleneck autoencoder cannot restore, so it tests reconstruction poorly) and Q2(c) was changed from a block-shuffle sweep to the occlusion test. The earlier versions had been run to completion, including test evaluation; we state this for transparency and keep their results in the repository (\texttt{results\_v1/}). In the final protocol every model, hyperparameter and representation is selected on validation only. \textbf{Q4 subsets} (10k sweep, 20k final) were fixed before model selection. \textbf{Hole-only composites} locate the mask from the corrupted image alone (pixels black in all channels).
+
+\textbf{Reproducibility.} The repository (link and final commit on page 1) contains all code, the saved split, \mbox{\texttt{config.py}}, final logs, all result tables and figures, and \mbox{\texttt{environment.yml}} (Python 3.11, PyTorch 2.15, scikit-learn 1.9). Commands, in order: \texttt{python q1.py -{}-mode full}; \texttt{python q2.py -{}-mode full}; \texttt{python q3.py -{}-mode full}; \texttt{python q4.py -{}-mode full -{}-svm-max-iter 2000000}. All seeds derive from 250201. Hardware: NVIDIA RTX A6000.
+
+{
+\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{refs}
+}
+
+\end{document}

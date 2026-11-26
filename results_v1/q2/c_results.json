@@ -1,0 +1,156 @@
+{
+  "explanations": {
+    "E_local": "CNN relies mainly on local statistics inside small neighbourhoods",
+    "E_global": "CNN relies on the global arrangement of local features"
+  },
+  "cnn_testtime": {
+    "clean": 0.9249,
+    "block16": 0.631,
+    "block8": 0.3421,
+    "block4": 0.191,
+    "block2": 0.1152,
+    "block1 (= full pixel permutation)": 0.1172,
+    "occlude12": 0.5219,
+    "shift4": 0.9016,
+    "grayscale": 0.8536,
+    "channel permutation": 0.7483
+  },
+  "mlp_testtime": {
+    "clean": 0.638,
+    "block16": 0.3415,
+    "block8": 0.2214,
+    "block4": 0.1918,
+    "block2": 0.1826,
+    "block1 (= full pixel permutation)": 0.172,
+    "occlude12": 0.3242,
+    "shift4": 0.4683,
+    "grayscale": 0.4775,
+    "channel permutation": 0.3289
+  },
+  "cnn_confidence": {
+    "clean": 0.956,
+    "block16": 0.8007,
+    "block8": 0.7168,
+    "block4": 0.8422,
+    "block2": 0.8676,
+    "block1 (= full pixel permutation)": 0.4806,
+    "occlude12": 0.7839,
+    "shift4": 0.935,
+    "grayscale": 0.9165,
+    "channel permutation": 0.864
+  },
+  "cnn_ece": {
+    "clean": 0.0313,
+    "block16": 0.1697,
+    "block8": 0.3749,
+    "block4": 0.6512,
+    "block2": 0.7524,
+    "block1 (= full pixel permutation)": 0.3634,
+    "occlude12": 0.262,
+    "shift4": 0.0337,
+    "grayscale": 0.0629,
+    "channel permutation": 0.1157
+  },
+  "retrained": [
+    {
+      "model": "CNN",
+      "train_and_test_input": "block8 shuffle",
+      "params": 1148874,
+      "val_acc": 0.883,
+      "test_acc": 0.8735,
+      "mean_confidence": 0.8908,
+      "ece": 0.0182
+    },
+    {
+      "model": "MLP",
+      "train_and_test_input": "block8 shuffle",
+      "params": 1149901,
+      "val_acc": 0.6374,
+      "test_acc": 0.6392,
+      "mean_confidence": 0.6269,
+      "ece": 0.0146
+    },
+    {
+      "model": "CNN",
+      "train_and_test_input": "block4 shuffle",
+      "params": 1148874,
+      "val_acc": 0.8292,
+      "test_acc": 0.8208,
+      "mean_confidence": 0.8389,
+      "ece": 0.0202
+    },
+    {
+      "model": "MLP",
+      "train_and_test_input": "block4 shuffle",
+      "params": 1149901,
+      "val_acc": 0.6394,
+      "test_acc": 0.6398,
+      "mean_confidence": 0.6253,
+      "ece": 0.0146
+    },
+    {
+      "model": "CNN",
+      "train_and_test_input": "clean",
+      "params": 1148874,
+      "val_acc": null,
+      "test_acc": 0.9249
+    },
+    {
+      "model": "MLP",
+      "train_and_test_input": "clean",
+      "params": 1149901,
+      "val_acc": null,
+      "test_acc": 0.638
+    }
+  ],
+  "per_class_accuracy": {
+    "clean": [
+      0.9330000281333923,
+      0.9700000286102295,
+      0.8870000243186951,
+      0.847000002861023,
+      0.9359999895095825,
+      0.8939999938011169,
+      0.9480000138282776,
+      0.9330000281333923,
+      0.9539999961853027,
+      0.9470000267028809
+    ],
+    "block8": [
+      0.5910000205039978,
+      0.20200000703334808,
+      0.16599999368190765,
+      0.5199999809265137,
+      0.3869999945163727,
+      0.052000001072883606,
+      0.24400000274181366,
+      0.22499999403953552,
+      0.2549999952316284,
+      0.7789999842643738
+    ],
+    "occlude12": [
+      0.6179999709129333,
+      0.44600000977516174,
+      0.453000009059906,
+      0.7950000166893005,
+      0.33799999952316284,
+      0.10499999672174454,
+      0.27399998903274536,
+      0.5120000243186951,
+      0.7269999980926514,
+      0.9509999752044678
+    ]
+  },
+  "class_names": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ]
+}

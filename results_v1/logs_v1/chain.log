@@ -1,0 +1,4 @@
+02:52:48 waiting for q1(a) (results/shared/meta_cnn_matched_perm.json)
+02:56:01 waiting for q3 to finish
+03:19:14 q3 finished: exit 0
+03:19:14 starting q4 (GPU3)

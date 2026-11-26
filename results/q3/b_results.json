@@ -1,0 +1,136 @@
+{
+  "corruption": {
+    "type": "random square mask (set to black)",
+    "mask_size": 16,
+    "fraction_of_pixels": 0.25,
+    "applied_to": "fixed masks for validation and test (seeded), a fresh random mask every batch during training",
+    "why": "the masked pixels are lost but natural images are spatially redundant, so the hole can plausibly be inferred from its surroundings"
+  },
+  "denoising_protocol": {
+    "input": "masked training image",
+    "target": "clean training image",
+    "labels_used": false,
+    "epochs": 40,
+    "optimiser": "Adam",
+    "lr": 0.002,
+    "architecture": "identical to the selected clean AE"
+  },
+  "classifier": {
+    "name": "cnn_matched_clean (introduced in Q1(a))",
+    "params": 1148874,
+    "frozen": true
+  },
+  "accuracy": {
+    "clean images": 0.9249,
+    "masked images (16x16)": 0.5165,
+    "clean-AE reconstruction of masked": 0.2814,
+    "denoising-AE reconstruction of masked": 0.2847,
+    "clean-AE reconstruction of clean": 0.5226,
+    "denoising-AE reconstruction of clean": 0.3484,
+    "clean-AE fill of hole only (observed pixels kept)": 0.5354,
+    "denoising-AE fill of hole only (observed pixels kept)": 0.7365
+  },
+  "accuracy_recovered_fraction": -0.5676,
+  "dae_hole_fill_recovered_fraction": 0.5387,
+  "clean_ae_hole_fill_recovered_fraction": 0.0463,
+  "clean_ae_baseline_recovered_fraction": -0.5757,
+  "autoencoder_cost_on_clean_images": 0.5765,
+  "rows": [
+    {
+      "input to the fixed CNN": "clean images",
+      "mse_vs_clean": 0.0,
+      "psnr_db": 120.0,
+      "accuracy": 0.9249,
+      "mean_confidence": 0.956,
+      "mean_conf_correct": 0.9734,
+      "mean_conf_wrong": 0.7414,
+      "mean_entropy": 0.1218,
+      "ece": 0.0313,
+      "overconfidence_gap": 0.0311
+    },
+    {
+      "input to the fixed CNN": "masked images (16x16)",
+      "mse_vs_clean": 0.069296,
+      "psnr_db": 11.59,
+      "accuracy": 0.5165,
+      "mean_confidence": 0.7711,
+      "mean_conf_correct": 0.8538,
+      "mean_conf_wrong": 0.6828,
+      "mean_entropy": 0.6445,
+      "ece": 0.2546,
+      "overconfidence_gap": 0.2546
+    },
+    {
+      "input to the fixed CNN": "clean-AE reconstruction of masked",
+      "mse_vs_clean": 0.068879,
+      "psnr_db": 11.62,
+      "accuracy": 0.2814,
+      "mean_confidence": 0.7279,
+      "mean_conf_correct": 0.769,
+      "mean_conf_wrong": 0.7117,
+      "mean_entropy": 0.7967,
+      "ece": 0.4465,
+      "overconfidence_gap": 0.4465
+    },
+    {
+      "input to the fixed CNN": "denoising-AE reconstruction of masked",
+      "mse_vs_clean": 0.008565,
+      "psnr_db": 20.67,
+      "accuracy": 0.2847,
+      "mean_confidence": 0.68,
+      "mean_conf_correct": 0.7447,
+      "mean_conf_wrong": 0.6543,
+      "mean_entropy": 0.9155,
+      "ece": 0.3953,
+      "overconfidence_gap": 0.3953
+    },
+    {
+      "input to the fixed CNN": "clean-AE reconstruction of clean",
+      "mse_vs_clean": 0.002537,
+      "psnr_db": 25.96,
+      "accuracy": 0.5226,
+      "mean_confidence": 0.7691,
+      "mean_conf_correct": 0.8443,
+      "mean_conf_wrong": 0.6868,
+      "mean_entropy": 0.6394,
+      "ece": 0.2465,
+      "overconfidence_gap": 0.2465
+    },
+    {
+      "input to the fixed CNN": "denoising-AE reconstruction of clean",
+      "mse_vs_clean": 0.00411,
+      "psnr_db": 23.86,
+      "accuracy": 0.3484,
+      "mean_confidence": 0.7129,
+      "mean_conf_correct": 0.7816,
+      "mean_conf_wrong": 0.6762,
+      "mean_entropy": 0.8154,
+      "ece": 0.3645,
+      "overconfidence_gap": 0.3645
+    },
+    {
+      "input to the fixed CNN": "clean-AE fill of hole only (observed pixels kept)",
+      "mse_vs_clean": 0.066394,
+      "psnr_db": 11.78,
+      "accuracy": 0.5354,
+      "mean_confidence": 0.7811,
+      "mean_conf_correct": 0.8611,
+      "mean_conf_wrong": 0.6889,
+      "mean_entropy": 0.6143,
+      "ece": 0.2461,
+      "overconfidence_gap": 0.2457
+    },
+    {
+      "input to the fixed CNN": "denoising-AE fill of hole only (observed pixels kept)",
+      "mse_vs_clean": 0.005805,
+      "psnr_db": 22.36,
+      "accuracy": 0.7365,
+      "mean_confidence": 0.8426,
+      "mean_conf_correct": 0.8991,
+      "mean_conf_wrong": 0.6846,
+      "mean_entropy": 0.4425,
+      "ece": 0.1061,
+      "overconfidence_gap": 0.1061
+    }
+  ]
+}

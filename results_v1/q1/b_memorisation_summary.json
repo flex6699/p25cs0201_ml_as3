@@ -1,0 +1,20 @@
+{
+  "n_params": 15998650,
+  "params_per_training_example": 355.5,
+  "label_noise_fraction": 0.5,
+  "epochs": 80,
+  "peak_val_acc": 0.3874,
+  "peak_val_epoch": 9,
+  "val_acc_final": 0.321,
+  "val_drop_after_peak": 0.06640000000000001,
+  "memorisation_onset_epoch_2x_chance": 9,
+  "memorisation_epoch_50pct": 15,
+  "noisy_assigned_acc_final": 1.0,
+  "noisy_true_acc_final": 0.0,
+  "clean_train_acc_final": 1.0,
+  "clean_train_acc_at_peak_val": 0.6063555555555555,
+  "memorisation_at_peak_val": 0.23026666666666668,
+  "random_label_control_final_train_acc": 1.0,
+  "random_label_control_final_val_acc": 0.0556,
+  "conclusion_template": "Useful structure is learned first if peak validation accuracy occurs while accuracy on the corrupted labels is still near chance."
+}

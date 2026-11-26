@@ -1,0 +1,30 @@
+{
+  "fairness": {
+    "criterion": "The comparison is fair if the two models differ only in the way they connect pixels to features. Everything that could otherwise explain a difference is equalised: (i) trainable parameter count matched to within 5%, (ii) identical optimiser, weight decay, gradient clipping, batch size, number of epochs and cosine schedule, (iii) identical data split and identical augmentation applied in the original pixel space, (iv) the learning rate of each family selected from the same grid on the same validation split, (v) the test set used once, after all choices are frozen.",
+    "declared_before_results": true,
+    "claim_to_test": "The CNN wins because weight sharing over local neighbourhoods lets it use the spatial arrangement of pixels, which the MLP cannot use at all.",
+    "prediction_for_part_b": "Under a fixed pixel permutation the MLP's accuracy is unchanged (its first layer can absorb any fixed permutation by permuting its columns), while the CNN loses most of the margin it had over the MLP."
+  },
+  "matched_pair": {
+    "target_params": 1150000,
+    "mlp_hidden": [
+      353,
+      176
+    ],
+    "mlp_params": 1149901,
+    "cnn_width": 64,
+    "cnn_params": 1148874,
+    "param_ratio_cnn_over_mlp": 0.9991
+  },
+  "test_accuracy": {
+    "mlp_matched_clean": 0.638,
+    "cnn_matched_clean": 0.9249,
+    "mlp_matched_perm": 0.6359,
+    "cnn_matched_perm": 0.6654
+  },
+  "clean_gap_cnn_minus_mlp": 0.2869,
+  "permuted_gap_cnn_minus_mlp": 0.0295,
+  "mlp_change_under_permutation": -0.0021,
+  "cnn_change_under_permutation": -0.2595,
+  "fraction_of_cnn_margin_removed_by_permutation": 0.8972
+}

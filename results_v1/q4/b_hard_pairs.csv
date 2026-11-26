@@ -1,0 +1,4 @@
+class_a,class_b,symmetric_confusions,pairwise_test_error,mean_abs_decision_value,frac_test_within_margin_1,support_vectors_class_a,support_vectors_class_b,sv_fraction_of_pair,centroid_distance,mean_within_class_radius,separation_ratio
+automobile,truck,359,0.1795,0.7557,0.72,1723,1804,0.8818,1.817,18.822,0.097
+cat,dog,354,0.177,0.6752,0.7825,1973,1896,0.9673,1.001,15.239,0.066
+bird,deer,319,0.1595,0.7554,0.7425,1946,1941,0.9718,0.878,11.806,0.074

@@ -1,0 +1,98 @@
+{
+  "corruption": {
+    "type": "additive Gaussian noise",
+    "sigma": 0.25,
+    "applied_to": "test and validation sets with a fixed seed, resampled every batch during training",
+    "why": "degrades high-frequency detail but preserves global shape and colour, so reconstruction can plausibly help"
+  },
+  "classifier": {
+    "name": "cnn_matched_clean (introduced in Q2a)",
+    "params": 1148874,
+    "frozen": true
+  },
+  "accuracy": {
+    "clean images": 0.9249,
+    "corrupted images (sigma=0.25)": 0.1055,
+    "clean-AE reconstruction of corrupted": 0.3098,
+    "denoising-AE reconstruction of corrupted": 0.3643,
+    "clean-AE reconstruction of clean": 0.5574,
+    "denoising-AE reconstruction of clean": 0.3873
+  },
+  "accuracy_recovered_fraction": 0.3158,
+  "clean_ae_baseline_recovered_fraction": 0.2493,
+  "autoencoder_cost_on_clean_images": 0.5376,
+  "rows": [
+    {
+      "input to the fixed CNN": "clean images",
+      "mse_vs_clean": 0.0,
+      "psnr_db": 120.0,
+      "accuracy": 0.9249,
+      "mean_confidence": 0.956,
+      "mean_conf_correct": 0.9734,
+      "mean_conf_wrong": 0.7414,
+      "mean_entropy": 0.1218,
+      "ece": 0.0313,
+      "overconfidence_gap": 0.0311
+    },
+    {
+      "input to the fixed CNN": "corrupted images (sigma=0.25)",
+      "mse_vs_clean": 0.048398,
+      "psnr_db": 13.15,
+      "accuracy": 0.1055,
+      "mean_confidence": 0.5773,
+      "mean_conf_correct": 0.5786,
+      "mean_conf_wrong": 0.5771,
+      "mean_entropy": 1.0708,
+      "ece": 0.4718,
+      "overconfidence_gap": 0.4718
+    },
+    {
+      "input to the fixed CNN": "clean-AE reconstruction of corrupted",
+      "mse_vs_clean": 0.007722,
+      "psnr_db": 21.12,
+      "accuracy": 0.3098,
+      "mean_confidence": 0.7334,
+      "mean_conf_correct": 0.7822,
+      "mean_conf_wrong": 0.7115,
+      "mean_entropy": 0.7186,
+      "ece": 0.4238,
+      "overconfidence_gap": 0.4236
+    },
+    {
+      "input to the fixed CNN": "denoising-AE reconstruction of corrupted",
+      "mse_vs_clean": 0.005101,
+      "psnr_db": 22.92,
+      "accuracy": 0.3643,
+      "mean_confidence": 0.6991,
+      "mean_conf_correct": 0.774,
+      "mean_conf_wrong": 0.6562,
+      "mean_entropy": 0.842,
+      "ece": 0.3348,
+      "overconfidence_gap": 0.3348
+    },
+    {
+      "input to the fixed CNN": "clean-AE reconstruction of clean",
+      "mse_vs_clean": 0.002248,
+      "psnr_db": 26.48,
+      "accuracy": 0.5574,
+      "mean_confidence": 0.7732,
+      "mean_conf_correct": 0.8441,
+      "mean_conf_wrong": 0.6838,
+      "mean_entropy": 0.6211,
+      "ece": 0.2159,
+      "overconfidence_gap": 0.2158
+    },
+    {
+      "input to the fixed CNN": "denoising-AE reconstruction of clean",
+      "mse_vs_clean": 0.004648,
+      "psnr_db": 23.33,
+      "accuracy": 0.3873,
+      "mean_confidence": 0.6979,
+      "mean_conf_correct": 0.7843,
+      "mean_conf_wrong": 0.6433,
+      "mean_entropy": 0.8624,
+      "ece": 0.3106,
+      "overconfidence_gap": 0.3106
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "explanations": {
+    "E_object": "the CNN decides mainly from the object near the image centre",
+    "E_context": "the CNN relies substantially on the surrounding context"
+  },
+  "prediction": "E_object: centre accuracy << border accuracy at equal area; E_context: centre accuracy >= border accuracy",
+  "occlusion_fill": "training-split mean colour (per channel)",
+  "paired_results": [
+    {
+      "model": "CNN",
+      "centre_condition": "centre 11x11",
+      "centre_pixels": 121,
+      "border_condition": "border ring 1px",
+      "border_pixels": 124,
+      "centre_acc": 0.6437,
+      "border_acc": 0.9057,
+      "border_minus_centre_acc": 0.262,
+      "centre_conf": 0.817,
+      "border_conf": 0.947,
+      "centre_ece": 0.1733,
+      "border_ece": 0.0416
+    },
+    {
+      "model": "MLP",
+      "centre_condition": "centre 11x11",
+      "centre_pixels": 121,
+      "border_condition": "border ring 1px",
+      "border_pixels": 124,
+      "centre_acc": 0.5276,
+      "border_acc": 0.5514,
+      "border_minus_centre_acc": 0.0238,
+      "centre_conf": 0.5612,
+      "border_conf": 0.5796,
+      "centre_ece": 0.0339,
+      "border_ece": 0.0282
+    },
+    {
+      "model": "CNN",
+      "centre_condition": "centre 15x15",
+      "centre_pixels": 225,
+      "border_condition": "border ring 2px",
+      "border_pixels": 240,
+      "centre_acc": 0.4157,
+      "border_acc": 0.8765,
+      "border_minus_centre_acc": 0.4608,
+      "centre_conf": 0.765,
+      "border_conf": 0.934,
+      "centre_ece": 0.3496,
+      "border_ece": 0.0576
+    },
+    {
+      "model": "MLP",
+      "centre_condition": "centre 15x15",
+      "centre_pixels": 225,
+      "border_condition": "border ring 2px",
+      "border_pixels": 240,
+      "centre_acc": 0.4135,
+      "border_acc": 0.4746,
+      "border_minus_centre_acc": 0.0611,
+      "centre_conf": 0.5302,
+      "border_conf": 0.5718,
+      "centre_ece": 0.1167,
+      "border_ece": 0.0972
+    },
+    {
+      "model": "CNN",
+      "centre_condition": "centre 19x19",
+      "centre_pixels": 361,
+      "border_condition": "border ring 3px",
+      "border_pixels": 348,
+      "centre_acc": 0.2638,
+      "border_acc": 0.84,
+      "border_minus_centre_acc": 0.5762,
+      "centre_conf": 0.751,
+      "border_conf": 0.9159,
+      "centre_ece": 0.4872,
+      "border_ece": 0.0761
+    },
+    {
+      "model": "MLP",
+      "centre_condition": "centre 19x19",
+      "centre_pixels": 361,
+      "border_condition": "border ring 3px",
+      "border_pixels": 348,
+      "centre_acc": 0.3013,
+      "border_acc": 0.4254,
+      "border_minus_centre_acc": 0.1241,
+      "centre_conf": 0.5248,
+      "border_conf": 0.5696,
+      "centre_ece": 0.2235,
+      "border_ece": 0.1442
+    },
+    {
+      "model": "CNN",
+      "centre_condition": "centre 21x21",
+      "centre_pixels": 441,
+      "border_condition": "border ring 4px",
+      "border_pixels": 448,
+      "centre_acc": 0.2184,
+      "border_acc": 0.7828,
+      "border_minus_centre_acc": 0.5644,
+      "centre_conf": 0.7335,
+      "border_conf": 0.8945,
+      "centre_ece": 0.5151,
+      "border_ece": 0.1117
+    },
+    {
+      "model": "MLP",
+      "centre_condition": "centre 21x21",
+      "centre_pixels": 441,
+      "border_condition": "border ring 4px",
+      "border_pixels": 448,
+      "centre_acc": 0.2648,
+      "border_acc": 0.3807,
+      "border_minus_centre_acc": 0.1159,
+      "centre_conf": 0.5136,
+      "border_conf": 0.5719,
+      "centre_ece": 0.2488,
+      "border_ece": 0.1912
+    },
+    {
+      "model": "CNN",
+      "centre_condition": "centre 23x23",
+      "centre_pixels": 529,
+      "border_condition": "border ring 5px",
+      "border_pixels": 540,
+      "centre_acc": 0.1608,
+      "border_acc": 0.7249,
+      "border_minus_centre_acc": 0.5641,
+      "centre_conf": 0.7555,
+      "border_conf": 0.8735,
+      "centre_ece": 0.5947,
+      "border_ece": 0.1488
+    },
+    {
+      "model": "MLP",
+      "centre_condition": "centre 23x23",
+      "centre_pixels": 529,
+      "border_condition": "border ring 5px",
+      "border_pixels": 540,
+      "centre_acc": 0.2308,
+      "border_acc": 0.3516,
+      "border_minus_centre_acc": 0.1208,
+      "centre_conf": 0.4983,
+      "border_conf": 0.5715,
+      "centre_ece": 0.2675,
+      "border_ece": 0.2199
+    }
+  ],
+  "cnn_mean_border_minus_centre_acc": 0.4855,
+  "cnn_pairs_where_centre_hurts_more": 5,
+  "n_pairs": 5,
+  "per_class_accuracy": [
+    {
+      "class": "airplane",
+      "acc_clean": 0.933,
+      "acc_centre 19x19": 0.106,
+      "acc_border ring 3px": 0.859,
+      "drop_centre": 0.827,
+      "drop_border": 0.074
+    },
+    {
+      "class": "automobile",
+      "acc_clean": 0.97,
+      "acc_centre 19x19": 0.098,
+      "acc_border ring 3px": 0.953,
+      "drop_centre": 0.872,
+      "drop_border": 0.017
+    },
+    {
+      "class": "bird",
+      "acc_clean": 0.887,
+      "acc_centre 19x19": 0.436,
+      "acc_border ring 3px": 0.765,
+      "drop_centre": 0.451,
+      "drop_border": 0.122
+    },
+    {
+      "class": "cat",
+      "acc_clean": 0.847,
+      "acc_centre 19x19": 0.537,
+      "acc_border ring 3px": 0.867,
+      "drop_centre": 0.31,
+      "drop_border": -0.02
+    },
+    {
+      "class": "deer",
+      "acc_clean": 0.936,
+      "acc_centre 19x19": 0.102,
+      "acc_border ring 3px": 0.752,
+      "drop_centre": 0.834,
+      "drop_border": 0.184
+    },
+    {
+      "class": "dog",
+      "acc_clean": 0.894,
+      "acc_centre 19x19": 0.058,
+      "acc_border ring 3px": 0.834,
+      "drop_centre": 0.836,
+      "drop_border": 0.06
+    },
+    {
+      "class": "frog",
+      "acc_clean": 0.948,
+      "acc_centre 19x19": 0.029,
+      "acc_border ring 3px": 0.842,
+      "drop_centre": 0.919,
+      "drop_border": 0.106
+    },
+    {
+      "class": "horse",
+      "acc_clean": 0.933,
+      "acc_centre 19x19": 0.024,
+      "acc_border ring 3px": 0.882,
+      "drop_centre": 0.909,
+      "drop_border": 0.051
+    },
+    {
+      "class": "ship",
+      "acc_clean": 0.954,
+      "acc_centre 19x19": 0.294,
+      "acc_border ring 3px": 0.713,
+      "drop_centre": 0.66,
+      "drop_border": 0.241
+    },
+    {
+      "class": "truck",
+      "acc_clean": 0.947,
+      "acc_centre 19x19": 0.954,
+      "acc_border ring 3px": 0.933,
+      "drop_centre": -0.007,
+      "drop_border": 0.014
+    }
+  ],
+  "class_names": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ]
+}

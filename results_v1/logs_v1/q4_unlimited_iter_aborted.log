@@ -1,0 +1,11 @@
+[rep] fixed representation = DAE latent 256, dim = 256
+[data] train=45000 val=5000 test=10000  mean=(0.4913, 0.4822, 0.4467) std=(0.247, 0.2435, 0.2617)
+
+==============================================================================
+Q4(a)  C x kernel sweep
+==============================================================================
+  sweep fitted on 10000 stratified training codes (compute budget; stated in the report), validated on 5000
+  linear   C=0.001    train=0.4496 val=0.3672 SV=0.977 (14.1s)
+  linear   C=0.01     train=0.5024 val=0.3750 SV=0.927 (13.0s)
+  linear   C=0.1      train=0.5278 val=0.3708 SV=0.892 (24.1s)
+  linear   C=1        train=0.5357 val=0.3658 SV=0.882 (185.4s)

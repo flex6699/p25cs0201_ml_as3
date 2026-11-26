@@ -1,0 +1,52 @@
+[device] cuda (NVIDIA RTX A6000)
+[data] train=45000 val=5000 test=10000  mean=(0.4913, 0.4822, 0.4467) std=(0.247, 0.2435, 0.2617)
+
+==============================================================================
+Q2(a,b)  matched CNN vs MLP, clean and permuted pixels
+==============================================================================
+  matched pair: MLP 1.15M vs CNN 1.15M (ratio 0.9991)
+[ckpt] loaded results/shared/mlp_matched_clean.pt
+  MLP / clean      val=0.6366 test=0.6380
+[ckpt] loaded results/shared/cnn_matched_clean.pt
+  CNN / clean      val=0.9374 test=0.9249
+[ckpt] loaded results/shared/mlp_matched_perm.pt
+  MLP / permuted   val=0.6372 test=0.6359
+[ckpt] loaded results/shared/cnn_matched_perm.pt
+  CNN / permuted   val=0.6684 test=0.6654
+[saved] results/q2/ab_model_table.csv
+[plot] results/q2/ab_curves.png
+[saved] results/q2/ab_results.json
+  clean gap   CNN-MLP = +0.2869
+  permuted gap CNN-MLP = +0.0295
+
+==============================================================================
+Q2(c)  object or context?  area-matched centre vs border occlusion
+==============================================================================
+  CNN  clean                ( 0.0%)  acc=0.9249 conf=0.956 ece=0.031
+  CNN  centre 11x11         (11.8%)  acc=0.6437 conf=0.817 ece=0.173
+  CNN  border ring 1px      (12.1%)  acc=0.9057 conf=0.947 ece=0.042
+  CNN  centre 15x15         (22.0%)  acc=0.4157 conf=0.765 ece=0.350
+  CNN  border ring 2px      (23.4%)  acc=0.8765 conf=0.934 ece=0.058
+  CNN  centre 19x19         (35.3%)  acc=0.2638 conf=0.751 ece=0.487
+  CNN  border ring 3px      (34.0%)  acc=0.8400 conf=0.916 ece=0.076
+  CNN  centre 21x21         (43.1%)  acc=0.2184 conf=0.734 ece=0.515
+  CNN  border ring 4px      (43.8%)  acc=0.7828 conf=0.894 ece=0.112
+  CNN  centre 23x23         (51.7%)  acc=0.1608 conf=0.755 ece=0.595
+  CNN  border ring 5px      (52.7%)  acc=0.7249 conf=0.874 ece=0.149
+[saved] results/q2/c_occlusion_table.csv
+[saved] results/q2/c_paired_centre_vs_border.csv
+[plot] results/q2/c_occlusion_curves.png
+[plot] results/q2/c_confusion_0_clean.png
+[plot] results/q2/c_confusion_1_centre.png
+[plot] results/q2/c_confusion_2_border.png
+[plot] results/q2/c_confidence_hist.png
+[saved] results/q2/c_per_class_occlusion.csv
+[plot] results/q2/c_confident_errors_centre.png
+[saved] results/q2/c_results.json
+  CNN border-minus-centre accuracy, mean over sizes: +0.4855
+[saved] results/q2/q2_summary.json
+
+==============================================================================
+Q2 done -> results/q2/
+==============================================================================
+exit 0
