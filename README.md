@@ -34,13 +34,8 @@ Other flags:
 - `--mode quick` and `--mode smoke` run with reduced budgets. Smoke numbers are meaningless.
 - `ML3_FAKE_DATA=1` runs on random data without downloading CIFAR-10.
 
-Rough cost on one RTX A6000: Q1 about 1.5 h, Q2 under 5 min (it reuses Q1's models), Q3 about 30 min, Q4 about 20 min.
 
-## Figure scripts
 
-- Each `q*.py` writes its own figures into `results/qN/`. The plotting helpers are `plot_histories`, `plot_image_grid` and `plot_matrix` in `common.py`.
-- `report/make_q4b_figures.py` regenerates the Q4(b) pair figures (full and compact) in seconds. It refits the selected SVM on the saved 20k subset, and stops with an error unless it reproduces the reported test accuracy exactly.
-- `report/build.sh` copies the figures used in the paper into `report/figs/` and compiles `report/main.pdf`. It needs [tectonic](https://tectonic-typesetting.github.io): `conda install -c conda-forge tectonic`.
 
 ## What is reused where
 
